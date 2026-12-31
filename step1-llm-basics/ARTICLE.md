@@ -79,7 +79,24 @@ My very first smoke test asked `qwen3:1.7b` a trivial question:
 
 The response came back with `content: ""` and `finish_reason: "length"`.
 
-It didn't crash. It didn't return a 500. It silently burned **all 128 tokens** overthinking whether `"pong"` meant the classic arcade game — inside a separate `message.reasoning` field (and `delta.reasoning` during streaming).
+It didn't crash. It didn't return a 500. It silently burned **all 128 tokens** on an **internal scratchpad** — plain-English rough thinking the model writes to itself before answering, like scrap paper for math. Here is the exact real output from `qwen3:1.7b`:
+
+```text
+  {
+    "content": "",
+    "reasoning": "Okay, the user wants me to reply with one word: \"pong\".
+      Let me think. First, the command is to reply with one word. So I need
+      to make sure it's just one word. Wait, \"pong\" is a term from the game
+      Pong, but the user might be testing if I know the game..."
+  }
+```
+
+Both `reasoning` and `content` share the exact same `max_tokens` budget — so it ran out of tokens overthinking `"pong"` and left the user-visible answer blank.
+
+To make this easy to control without hiding it, my API exposes two separate switches:
+
+- **`thinking_mode` (`"none"` | `"on"` | `"auto"`):** tells the model whether to **generate** that scratchpad (`"none"` by default for fast, clean answers).
+- **`include_reasoning` (`false` | `true`):** tells `/chat/stream` whether to **send** that scratchpad as separate `event: reasoning` chunks (handy if a UI wants a collapsible "Thought process…" panel).
 
 Things got even weirder when I tried to turn thinking off on Ollama's OpenAI-compatible `/v1/chat/completions` endpoint:
 
@@ -212,6 +229,14 @@ A fast, well-structured, Pydantic-validated API is useless if it confidently tea
 - **Disable hidden SDK retries (`max_retries=0`):** Write your own explicit retry loop with exponential backoff + jitter on transient errors only (`408`, `429`, `5xx`, timeouts). Never retry `400`/`401`/`404`, and never silently retry *mid-stream* after tokens have already been sent to the user.
 - **Set `X-Accel-Buffering: no` on FastAPI SSE responses:** Otherwise Nginx reverse proxies silently buffer your entire stream and dump it in one chunk at the end.
 - **Benchmark locally first, swap to cloud with env vars:** The exact same client runs free on Ollama today and hits Gemini, Groq, or OpenRouter tomorrow just by changing `BASE_URL`, `API_KEY`, and `MODEL`.
+
+## Two Endpoints, Two Jobs (Plus Free Swagger UI)
+
+FastAPI gives you interactive Swagger docs at `http://127.0.0.1:8000/docs` automatically (ReDoc at `/redoc`), exposing two core endpoints with very different jobs:
+
+- **`POST /chat/stream` (for humans):** returns `text/event-stream` SSE chunks immediately (`event: token`, optional `event: reasoning`, final `event: metrics`, and `event: done`). Use `curl -N` to watch tokens live since Swagger UI buffers streams.
+- **`POST /chat/structured` (for programs):** waits until the full JSON finishes, validates it strictly with Pydantic (`InfraDiagnostic`), retries with the exact validation error if anything breaks, and returns `diagnostic`, `schema_attempts`, `used_json_object_fallback`, and `metrics`.
+- **`GET /health`:** checks Ollama connectivity and lists available models.
 
 ![Live FastAPI SSE streaming tokens](../screenshots/step1-llm-basics/05-sse-stream-start.jpg)
 ![Live FastAPI SSE metrics and done event](../screenshots/step1-llm-basics/06-sse-stream-metrics-done.jpg)

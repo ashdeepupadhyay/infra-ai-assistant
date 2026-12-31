@@ -48,13 +48,14 @@ Every LLM request has two distinct compute phases:
 
 ### Key Formulas
 
-- **Total Latency:**
-  $$\text{Total} = \text{TTFT} + (N_{\text{out}} - 1) \times \text{TPOT}$$
-- **Decode Throughput (tokens/sec):**
-  $$\text{tok/s}_{\text{decode}} = \frac{N_{\text{out}} - 1}{t_{\text{last}} - t_{\text{first}}}$$
-  Subtracting `1` avoids double-counting the first token already billed to TTFT.
-- **End-to-End Throughput:**
-  $$\text{tok/s}_{\text{e2e}} = \frac{N_{\text{out}}}{t_{\text{end}} - t_{\text{start}}}$$
+```text
+Total Latency      = TTFT + (N_out - 1) * TPOT
+
+Decode tok/s       = (N_out - 1) / (t_last - t_first)
+                     (subtract 1 so the first token isn't double-counted in TTFT)
+
+End-to-End tok/s   = N_out / (t_end - t_start)
+```
 - **Why output length often beats hardware speed:** In our Apple M1 benchmark:
   - `qwen3:1.7b` decoded slightly *slower* than `llama3.2:1b` (`42.48` vs `43.32 tok/s`),
   - yet finished **3.0× faster end-to-end** (`1061.77 ms` vs `3217.42 ms`) simply because it emitted `41` tokens instead of `138`.
@@ -84,10 +85,21 @@ Every LLM request has two distinct compute phases:
 
 ## 5. Thinking / Reasoning Tokens
 
-Modern reasoning models (like `qwen3:1.7b`, DeepSeek-R1, o-series) emit chain-of-thought tokens before answering. Across OpenAI-compatible servers, they appear in **two incompatible formats**:
+Modern reasoning models (like `qwen3:1.7b`, DeepSeek-R1, o-series) emit an **internal scratchpad** — plain-English rough thinking written *before* the final answer. Across OpenAI-compatible servers, it appears in **two incompatible formats**:
 
 1. **Structured field:** `message.reasoning` / `delta.reasoning` (Ollama `qwen3`) or `reasoning_content` (DeepSeek, vLLM, SGLang).
 2. **Inline tags:** `<think>...</think>` inside `content` (raw chat templates / older servers).
+
+Real example captured from `qwen3:1.7b` when we asked *"Reply with one word: pong"* (`max_tokens=128`):
+
+```json
+{
+  "content": "",
+  "reasoning": "Okay, the user wants me to reply with one word: \"pong\". Let me think.\n\nFirst, the command is to reply with one word. So I need to make sure it's just one word. The user mentioned \"pong\" as the answer, but I need to check if that's correct.\n\nWait, \"pong\" is a term from the game Pong, but the user might be testing if I know the game..."
+}
+```
+
+Both fields share the same `max_tokens` budget, so the model ran out of tokens thinking and left `"content"` completely empty.
 
 ### Failure Modes We Observed Live
 

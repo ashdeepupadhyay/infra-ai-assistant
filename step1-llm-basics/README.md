@@ -84,13 +84,106 @@ make bench       # run live 3-model benchmark -> results/benchmark_latest.json
 
 > **macOS Environment Note:** On this machine (macOS 26.2 arm64), `/opt/homebrew/bin/python3.12` (3.12.13_4) failed during `ensurepip` with a `libexpat` symbol mismatch (`_XML_SetAllocTrackerActivationThreshold` missing from `/usr/lib/libexpat.1.dylib`). Creating `.venv` with `uv`'s already-installed `cpython-3.11.15` avoided any extra download and passes all tests cleanly.
 
-### Curl SSE Check
+### Swagger Docs & Curl SSE Check
+
+Start the server with `make api`, then open FastAPI's auto-generated docs in your browser:
+
+- **Swagger UI (interactive "Try it out"):** `http://127.0.0.1:8000/docs`
+- **ReDoc (reading view):** `http://127.0.0.1:8000/redoc`
+- **Raw OpenAPI JSON:** `http://127.0.0.1:8000/openapi.json`
+
+> Swagger UI waits for the full response before rendering, so it's best for `/health` and `/chat/structured`. Use `curl -N` to watch `/chat/stream` arrive token by token:
 
 ```bash
 curl -N -X POST http://127.0.0.1:8000/chat/stream \
   -H "Content-Type: application/json" \
   -d '{"prompt":"Explain Nginx keepalive in 3 bullets.","model":"qwen3:1.7b"}'
 ```
+
+## Understanding the APIs & Their Outputs
+
+### Key Request Knobs (`thinking_mode` vs. `include_reasoning`)
+
+- **What is the "internal scratchpad"?** Reasoning models (like `qwen3:1.7b`) think out loud in plain English before giving the final answer — like rough math on scrap paper. Real output captured from `qwen3:1.7b` when asked *"Reply with one word: pong"* (`max_tokens=128`):
+
+  ```json
+  {
+    "content": "",
+    "reasoning": "Okay, the user wants me to reply with one word: \"pong\". Let me think.\n\nFirst, the command is to reply with one word. So I need to make sure it's just one word. The user mentioned \"pong\" as the answer, but I need to check if that's correct.\n\nWait, \"pong\" is a term from the game Pong..."
+  }
+  ```
+
+  Both `reasoning` and `content` share `max_tokens` — here it ran out of budget thinking and returned an **empty answer** (`""`).
+- **`thinking_mode` (`"none"` | `"on"` | `"auto"`):** Controls whether the model **generates** that scratchpad.
+  - `"none"` (default): tells the model to skip reasoning (sends `reasoning_effort="none"`). Faster, fewer wasted tokens, prevents blank answers. Harmlessly ignored by non-thinking models (`gemma3:270m`, `llama3.2:1b`).
+  - `"on"`: lets the model think step by step first (useful for harder logic, slower, needs a higher `max_tokens`).
+  - `"auto"`: env/config default — `"none"` for structured JSON, `"on"` for free-form chat.
+- **`include_reasoning` (`false` | `true`, only on `/chat/stream`):** Controls whether the API **streams** that scratchpad back to the caller as `event: reasoning` chunks. If `thinking_mode="none"`, no scratchpad is generated so nothing extra is emitted.
+
+### `/chat/stream` vs. `/chat/structured`
+
+| | `POST /chat/stream` | `POST /chat/structured` |
+| --- | --- | --- |
+| **Best for** | Human-facing chat UIs | Another program / ticket / alert pipeline |
+| **Content-Type** | `text/event-stream` (SSE chunks) | `application/json` (single object) |
+| **Output shape** | Free-form text | Strict `InfraDiagnostic` schema validated by Pydantic |
+| **When caller sees data** | Immediately, token by token | Only after generation finishes and validation passes |
+| **Bad-format handling** | N/A (free text) | Automatically feeds Pydantic error back and retries |
+
+### Field-by-Field Output Guide
+
+#### 1. `GET /health`
+```json
+{
+  "ok": true,
+  "base_url": "http://localhost:11434/v1",
+  "default_model": "qwen3:1.7b",
+  "latency_ms": 259.23,
+  "available_models": ["qwen3:1.7b", "llama3.2:1b", "gemma3:270m"]
+}
+```
+- `ok`: `true` if Ollama (or your configured `BASE_URL`) responded.
+- `latency_ms`: round-trip time to list models (pure connectivity check, no inference).
+- `available_models`: model names you can pass in the `"model"` field of chat requests.
+
+#### 2. `POST /chat/stream` (SSE events)
+Each block ends with a blank line (`\n\n`). There are 5 possible event types:
+- `event: reasoning` — `{"text": "..."}` scratchpad chunk (only sent when `thinking_mode="on"` and `include_reasoning=true`).
+- `event: token` — `{"text": "Nginx "}` one piece of the visible final answer.
+- `event: error` — `{"type": "...", "message": "...", "partial_stream": true}` if something fails (no silent retry after tokens already streamed).
+- `event: metrics` — summary stats sent once at the end (example from screenshot [06-sse-stream-metrics-done.jpg](../screenshots/step1-llm-basics/06-sse-stream-metrics-done.jpg)):
+  - `ttft_ms`: ms until the first **visible answer** token arrived (`null` if answer stayed empty).
+  - `ttft_any_ms`: ms until the first token of **any** kind arrived (including `reasoning`).
+  - `total_ms`: total wall-clock request time in ms.
+  - `prompt_tokens` / `completion_tokens`: input / output token counts.
+  - `reasoning_chars` / `answer_chars`: character lengths of scratchpad vs. final answer.
+  - `tokens_per_sec`: decode speed `(completion_tokens - 1) / (t_last - t_first)`.
+  - `e2e_tokens_per_sec`: overall speed `completion_tokens / total_seconds`.
+  - `usage_source`: `"api"` if Ollama reported exact token counts, `"estimated"` if computed locally (~4 chars/token).
+  - `finish_reason`: `"stop"` (finished normally) or `"length"` (**cut off at `max_tokens`** — watch for this!).
+  - `retries_used`: how many HTTP retries ran before opening the stream.
+- `event: done` — `{"finish_reason": "stop"}` final marker so clients know the stream closed cleanly.
+
+#### 3. `POST /chat/structured`
+```json
+{
+  "diagnostic": {
+    "service": "nginx",
+    "severity": "medium",
+    "root_cause": "Docker app container crashed with OOMKilled",
+    "affected_ports": [8443],
+    "recommended_actions": ["Restart the container", "Raise memory limit", "Verify health check"],
+    "confidence": 0.8
+  },
+  "schema_attempts": 1,
+  "used_json_object_fallback": false,
+  "metrics": { "...": "same fields as above" }
+}
+```
+- `diagnostic`: the validated `InfraDiagnostic` object your downstream code can safely read (`affected_ports` guaranteed `int` in `1..65535`, `confidence` guaranteed `0.0..1.0`, no extra keys allowed).
+- `schema_attempts`: `1` means valid JSON on the first try; `2` or `3` means Pydantic caught an error and the repair loop asked the model to fix it.
+- `used_json_object_fallback`: `false` means strict `json_schema` mode worked; `true` means the server rejected `json_schema` (400) so the client fell back to `json_object` mode.
+- `metrics`: same timing/token breakdown as `/chat/stream`.
 
 ## Real Benchmark Results (Apple M1, 16 GB RAM, Local Ollama)
 
