@@ -50,20 +50,43 @@ Calling an LLM takes ~15 lines in a tutorial (`client.chat.completions.create(..
 - **Strict Pydantic structured outputs** ([schemas.py](src/step1_llm/schemas.py)): `response_format=json_schema` (with automatic `json_object` fallback), `strict=True` + `extra="forbid"`, JSON extraction, and validation-error repair retries.
 - **Live 3-model benchmark runner** ([benchmark.py](src/step1_llm/benchmark.py)): compares `gemma3:270m`, `llama3.2:1b`, `qwen3:1.7b`, plus a `qwen3:1.7b` `thinking=on` vs `thinking=none` ablation.
 
-## Architecture
+## Architecture (Request & Response Flow)
+
+Only **one network call** leaves your app (to Ollama or your configured `BASE_URL`). Both `Thinking Parser` and `Pydantic Validator` are plain Python functions running in-process on the response.
 
 ```mermaid
-flowchart LR
-    U[CLI / curl / Client] --> API[FastAPI SSE API<br/>/health, /chat/stream, /chat/structured]
-    U --> CLI[CLI<br/>stream, structured, health]
-    API --> C[LLMClient<br/>retries + backoff + timeouts]
-    CLI --> C
-    C --> T[Thinking Parser<br/>reasoning field + &lt;think&gt; FSM]
-    C --> S[Strict Pydantic Validator<br/>InfraDiagnostic + repair loop]
-    C --> O[(OpenAI-compat Endpoint<br/>Ollama :11434/v1<br/>or Gemini / Groq / OpenRouter)]
-    O --> M1[gemma3:270m Q8_0]
-    O --> M2[llama3.2:1b Q8_0]
-    O --> M3[qwen3:1.7b Q4_K_M]
+sequenceDiagram
+    actor User as You (CLI / curl / Swagger)
+    participant Entry as FastAPI API or CLI
+    participant Client as LLMClient (retries + timeouts)
+    participant Ollama as Ollama :11434/v1 (or Cloud API)
+    participant Think as Thinking Parser (Python fn)
+    participant Schema as Pydantic Validator (Python fn)
+
+    User->>Entry: prompt or incident text
+    Entry->>Client: call stream_chat() or generate_structured()
+    Client->>Ollama: 1 HTTP POST (picks 1 model)
+
+    alt /chat/stream (SSE)
+        Ollama-->>Client: raw chunks (content + optional reasoning)
+        Client->>Think: split scratchpad vs answer
+        Think-->>Client: channel and text (reasoning or answer)
+        Client-->>Entry: StreamEvent (token / reasoning / metrics / done)
+        Entry-->>User: text/event-stream chunks
+    else /chat/structured (JSON)
+        Ollama-->>Client: raw JSON string
+        Client->>Think: strip any reasoning text
+        Think-->>Client: clean_answer
+        Client->>Schema: validate InfraDiagnostic (strict=True)
+        alt Valid JSON
+            Schema-->>Client: typed InfraDiagnostic object
+            Client-->>Entry: StructuredResult (diagnostic + metrics)
+            Entry-->>User: 200 application/json
+        else Invalid JSON (up to 2 repair retries)
+            Schema-->>Client: ValidationError
+            Client->>Ollama: resend with exact error to fix
+        end
+    end
 ```
 
 ## Setup & Commands
