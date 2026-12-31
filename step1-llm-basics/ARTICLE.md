@@ -66,6 +66,16 @@ Before adding frameworks, I wanted a thin, inspectable core:
   +-----------------------+
 ```
 
+In one line, the entire request/response path is:
+
+```text
+  You -> FastAPI/CLI -> LLMClient -> Ollama -> back to LLMClient -> Thinking Parser (always) -> Pydantic (only on /chat/structured) -> You
+```
+
+- Ollama never calls our parser or validator — `LLMClient` makes **one HTTP call**, receives the reply, and runs both checks locally in Python.
+- The **endpoint** decides the shape (`/chat/stream` skips Pydantic for free text; `/chat/structured` always runs Pydantic and retries up to 2x on validation error).
+- The **flags** decide the scratchpad (`thinking_mode` controls whether Ollama writes it; `include_reasoning` controls whether `/chat/stream` sends it).
+
 ![Unit tests and ruff lint passing](../screenshots/step1-llm-basics/01-tests-and-lint.jpg)
 *(Upload `screenshots/step1-llm-basics/01-tests-and-lint.jpg` — `make test && make lint`: 19 passed, Ruff clean.)*
 

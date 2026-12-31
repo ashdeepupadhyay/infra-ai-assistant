@@ -14,6 +14,16 @@ If you're coming from backend/infra engineering, you don't need to understand ho
 - Unlike a normal REST API, the output is **probabilistic**: it can be slow, verbose, cut off mid-sentence (`finish_reason="length"`), format JSON wrong, or confidently invent facts.
 - **Everything in Step 1 is ordinary backend resilience** adapted to that dependency: timeouts, retries, SSE streaming headers (`X-Accel-Buffering: no`), DTO validation (Pydantic), and latency metrics (TTFT and throughput).
 
+### One-Line Request/Response Flow
+
+```text
+You → FastAPI/CLI → LLMClient → Ollama → back to LLMClient → Thinking Parser (always) → Pydantic (only on /chat/structured) → You
+```
+
+- **Who calls who?** Ollama never calls our parser or validator. `LLMClient` makes the single HTTP call to Ollama, gets the reply back, and runs both helpers locally in Python.
+- **Endpoint decides the shape:** `/chat/stream` returns free-form text (skips Pydantic); `/chat/structured` returns strict JSON (always runs Pydantic, retrying up to 2× with the exact error if invalid).
+- **Flags decide the scratchpad:** `thinking_mode` controls whether Ollama generates reasoning text; `include_reasoning` controls whether `/chat/stream` forwards it to you.
+
 Read Sections 1–7 whenever you want the deeper "why" behind each piece.
 
 ---
