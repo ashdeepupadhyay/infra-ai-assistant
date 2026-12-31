@@ -1,0 +1,584 @@
+{
+  "timestamp_utc": "2026-12-30T19:42:44.675153+00:00",
+  "base_url": "http://localhost:11434/v1",
+  "hardware": {
+    "os": "macOS-26.2-arm64-arm-64bit",
+    "machine": "arm64",
+    "python": "3.11.15",
+    "cpu": "Apple M1",
+    "memory_gb": 16.0
+  },
+  "stream_max_tokens": 180,
+  "structured_max_tokens": 384,
+  "runs": [
+    {
+      "label": "gemma3:270m (thinking=none)",
+      "model": "gemma3:270m",
+      "thinking_mode": "none",
+      "summary": {
+        "warmup_ms": 2824.19,
+        "stream_avg_ttft_ms": 101.68,
+        "stream_avg_ttft_any_ms": 101.68,
+        "stream_avg_total_ms": 961.08,
+        "stream_avg_tok_s": 109.34,
+        "stream_avg_e2e_tok_s": 99.63,
+        "stream_avg_out_tokens": 95.33,
+        "stream_avg_reasoning_chars": 0.0,
+        "stream_empty_answers": 0,
+        "stream_count": 3,
+        "structured_pass_rate": 0.0,
+        "structured_attempt1_rate": 0.0,
+        "structured_avg_attempts": 3.0,
+        "structured_service_acc": 0.0,
+        "structured_ports_acc": 0.0,
+        "structured_avg_ms": null,
+        "structured_count": 3
+      },
+      "stream_results": [
+        {
+          "prompt_id": "nginx_keepalive",
+          "answer_preview": "Here are the bullet points explaining why Nginx upstream keepalive connections reduce latency and TIME_WAIT sockets:\n\n*   **Reduced Latency:** Keepalive connections ensure that the",
+          "answer_chars": 592,
+          "empty_answer": false,
+          "error": null,
+          "model": "gemma3:270m",
+          "base_url": "http://localhost:11434/v1",
+          "ttft_ms": 202.83,
+          "ttft_any_ms": 202.83,
+          "total_ms": 1131.31,
+          "prompt_tokens": 46,
+          "completion_tokens": 107,
+          "reasoning_chars": 0,
+          "tokens_per_sec": 114.16,
+          "e2e_tokens_per_sec": 94.58,
+          "usage_source": "api",
+          "finish_reason": "stop",
+          "retries_used": 0
+        },
+        {
+          "prompt_id": "k8s_hpa",
+          "answer_preview": "Here are the bullet points:\n\n*   **CPU Utilization:** The primary goal is to ensure the deployment can handle the workload efficiently.\n*   **Resource Allocation:** Kubernetes HPA ",
+          "answer_chars": 359,
+          "empty_answer": false,
+          "error": null,
+          "model": "gemma3:270m",
+          "base_url": "http://localhost:11434/v1",
+          "ttft_ms": 29.81,
+          "ttft_any_ms": 29.81,
+          "total_ms": 686.1,
+          "prompt_tokens": 45,
+          "completion_tokens": 70,
+          "reasoning_chars": 0,
+          "tokens_per_sec": 105.14,
+          "e2e_tokens_per_sec": 102.03,
+          "usage_source": "api",
+          "finish_reason": "stop",
+          "retries_used": 0
+        },
+        {
+          "prompt_id": "docker_oom",
+          "answer_preview": "Here are the bullet points explaining how to diagnose a Docker container exiting with code 137:\n\n*   **Check for errors:** Look for errors in the container's code, such as `OutOfMe",
+          "answer_chars": 485,
+          "empty_answer": false,
+          "error": null,
+          "model": "gemma3:270m",
+          "base_url": "http://localhost:11434/v1",
+          "ttft_ms": 72.4,
+          "ttft_any_ms": 72.4,
+          "total_ms": 1065.84,
+          "prompt_tokens": 50,
+          "completion_tokens": 109,
+          "reasoning_chars": 0,
+          "tokens_per_sec": 108.71,
+          "e2e_tokens_per_sec": 102.27,
+          "usage_source": "api",
+          "finish_reason": "stop",
+          "retries_used": 0
+        }
+      ],
+      "structured_results": [
+        {
+          "case_id": "nginx_502_8443",
+          "passed": false,
+          "attempt_1_pass": false,
+          "schema_attempts": 3,
+          "service_ok": false,
+          "ports_ok": false,
+          "error": "Failed to produce valid InfraDiagnostic after 3 attempts. Last raw output: '{\\n  \"service\": \"nginx\",\\n  \"severity\": \"low\",\\n  \"root_cause\": \"Nginx reverse proxy is listening on port 8443\",\\n  \"affected_ports\": [\\n    1,\\n    2,\\n    3,\\n    4,\\n    5,\\n    6,\\n    7,\\n    8,\\n    9,\\n    10,\\n    11"
+        },
+        {
+          "case_id": "prom_scrape_9090",
+          "passed": false,
+          "attempt_1_pass": false,
+          "schema_attempts": 3,
+          "service_ok": false,
+          "ports_ok": false,
+          "error": "Failed to produce valid InfraDiagnostic after 3 attempts. Last raw output: '{\\n  \"service\": \"prometheus\",\\n  \"severity\": \"medium\",\\n  \"root_cause\": \"Firewall rule change\",\\n  \"affected_ports\": [\\n    1,\\n    2,\\n    3,\\n    4,\\n    5,\\n    6,\\n    7,\\n    8,\\n    9,\\n    10,\\n    11,\\n    12,\\n    1"
+        },
+        {
+          "case_id": "k8s_crashloop_8080",
+          "passed": false,
+          "attempt_1_pass": false,
+          "schema_attempts": 3,
+          "service_ok": false,
+          "ports_ok": false,
+          "error": "Failed to produce valid InfraDiagnostic after 3 attempts. Last raw output: '{\\n  \"service\": \"nginx\",\\n  \"severity\": \"high\",\\n  \"root_cause\": \"CrashLoopBackOff\",\\n  \"affected_ports\": [\\n    1,\\n    2,\\n    3,\\n    4,\\n    5,\\n    6,\\n    7,\\n    8,\\n    9,\\n    10,\\n    11,\\n    12,\\n    13,\\n    14,"
+        }
+      ],
+      "model_metadata": {
+        "size_mb": 278.0,
+        "parameter_size": "268.10M",
+        "quantization": "Q8_0",
+        "capabilities": [
+          "completion"
+        ]
+      }
+    },
+    {
+      "label": "llama3.2:1b (thinking=none)",
+      "model": "llama3.2:1b",
+      "thinking_mode": "none",
+      "summary": {
+        "warmup_ms": 117.42,
+        "stream_avg_ttft_ms": 62.41,
+        "stream_avg_ttft_any_ms": 62.41,
+        "stream_avg_total_ms": 3217.42,
+        "stream_avg_tok_s": 43.32,
+        "stream_avg_e2e_tok_s": 42.81,
+        "stream_avg_out_tokens": 137.67,
+        "stream_avg_reasoning_chars": 0.0,
+        "stream_empty_answers": 0,
+        "stream_count": 3,
+        "structured_pass_rate": 1.0,
+        "structured_attempt1_rate": 1.0,
+        "structured_avg_attempts": 1.0,
+        "structured_service_acc": 1.0,
+        "structured_ports_acc": 1.0,
+        "structured_avg_ms": 2548.07,
+        "structured_count": 3
+      },
+      "stream_results": [
+        {
+          "prompt_id": "nginx_keepalive",
+          "answer_preview": "Here are 3 concise bullet points explaining why Nginx upstream keepalive connections reduce latency and TIME_WAIT sockets:\n\n* **Reduced Latency**: Keepalive connections allow Nginx",
+          "answer_chars": 892,
+          "empty_answer": false,
+          "error": null,
+          "model": "llama3.2:1b",
+          "base_url": "http://localhost:11434/v1",
+          "ttft_ms": 93.02,
+          "ttft_any_ms": 93.02,
+          "total_ms": 3807.77,
+          "prompt_tokens": 61,
+          "completion_tokens": 162,
+          "reasoning_chars": 0,
+          "tokens_per_sec": 43.34,
+          "e2e_tokens_per_sec": 42.54,
+          "usage_source": "api",
+          "finish_reason": "stop",
+          "retries_used": 0
+        },
+        {
+          "prompt_id": "k8s_hpa",
+          "answer_preview": "Here are 3 concise bullet points explaining what Kubernetes Horizontal Pod Autoscaling (HPA) needs to autoscale a Deployment on CPU utilization:\n\n* **CPU Utilization Threshold**: S",
+          "answer_chars": 540,
+          "empty_answer": false,
+          "error": null,
+          "model": "llama3.2:1b",
+          "base_url": "http://localhost:11434/v1",
+          "ttft_ms": 52.27,
+          "ttft_any_ms": 52.27,
+          "total_ms": 2685.34,
+          "prompt_tokens": 60,
+          "completion_tokens": 115,
+          "reasoning_chars": 0,
+          "tokens_per_sec": 43.3,
+          "e2e_tokens_per_sec": 42.83,
+          "usage_source": "api",
+          "finish_reason": "stop",
+          "retries_used": 0
+        },
+        {
+          "prompt_id": "docker_oom",
+          "answer_preview": "Here are three concise bullet points to diagnose a Docker container exiting with code 137 (OOMKilled):\n\n* Check the container's logs for any error messages that might indicate the ",
+          "answer_chars": 632,
+          "empty_answer": false,
+          "error": null,
+          "model": "llama3.2:1b",
+          "base_url": "http://localhost:11434/v1",
+          "ttft_ms": 41.94,
+          "ttft_any_ms": 41.94,
+          "total_ms": 3159.15,
+          "prompt_tokens": 62,
+          "completion_tokens": 136,
+          "reasoning_chars": 0,
+          "tokens_per_sec": 43.31,
+          "e2e_tokens_per_sec": 43.05,
+          "usage_source": "api",
+          "finish_reason": "stop",
+          "retries_used": 0
+        }
+      ],
+      "structured_results": [
+        {
+          "case_id": "nginx_502_8443",
+          "passed": true,
+          "attempt_1_pass": true,
+          "schema_attempts": 1,
+          "used_fallback": false,
+          "service_ok": true,
+          "ports_ok": true,
+          "total_ms": 2375.87,
+          "completion_tokens": 97,
+          "reasoning_chars": 0,
+          "parsed": {
+            "service": "nginx",
+            "severity": "critical",
+            "root_cause": "Nginx reverse proxy listening on port 8443 is returning 502 Bad Gateway to all API clients after the upstream container stopped responding.",
+            "affected_ports": [
+              8443
+            ],
+            "recommended_actions": [
+              "Check upstream status and verify TLS config.",
+              "Inspect error.log for more details."
+            ],
+            "confidence": 1.0
+          }
+        },
+        {
+          "case_id": "prom_scrape_9090",
+          "passed": true,
+          "attempt_1_pass": true,
+          "schema_attempts": 1,
+          "used_fallback": false,
+          "service_ok": true,
+          "ports_ok": true,
+          "total_ms": 2570.48,
+          "completion_tokens": 106,
+          "reasoning_chars": 0,
+          "parsed": {
+            "service": "prometheus",
+            "severity": "medium",
+            "root_cause": "Prometheus server on port 9090 stopped scraping the metrics endpoint on port 9100 after a firewall rule change blocked inbound TCP traffic",
+            "affected_ports": [
+              9090,
+              9100
+            ],
+            "recommended_actions": [
+              "Update security group to allow inbound TCP traffic on port 9100",
+              "Confirm targets are UP"
+            ],
+            "confidence": 0.8
+          }
+        },
+        {
+          "case_id": "k8s_crashloop_8080",
+          "passed": true,
+          "attempt_1_pass": true,
+          "schema_attempts": 1,
+          "used_fallback": false,
+          "service_ok": true,
+          "ports_ok": true,
+          "total_ms": 2697.87,
+          "completion_tokens": 108,
+          "reasoning_chars": 0,
+          "parsed": {
+            "service": "kubernetes",
+            "severity": "high",
+            "root_cause": "liveness probe timeout on port 8080",
+            "affected_ports": [
+              8080
+            ],
+            "recommended_actions": [
+              "Increase initialDelaySeconds to 300 (5 minutes) to allow the app to finish migrating its database before the liveness probe times out.",
+              "Review migration speed to ensure it is sufficient to prevent CrashLoopBackOff"
+            ],
+            "confidence": 0.9
+          }
+        }
+      ],
+      "model_metadata": {
+        "size_mb": 1259.9,
+        "parameter_size": "1.2B",
+        "quantization": "Q8_0",
+        "capabilities": [
+          "completion",
+          "tools"
+        ]
+      }
+    },
+    {
+      "label": "qwen3:1.7b (thinking=none)",
+      "model": "qwen3:1.7b",
+      "thinking_mode": "none",
+      "summary": {
+        "warmup_ms": 189.58,
+        "stream_avg_ttft_ms": 117.36,
+        "stream_avg_ttft_any_ms": 117.36,
+        "stream_avg_total_ms": 1061.77,
+        "stream_avg_tok_s": 42.48,
+        "stream_avg_e2e_tok_s": 38.69,
+        "stream_avg_out_tokens": 41.0,
+        "stream_avg_reasoning_chars": 0.0,
+        "stream_empty_answers": 0,
+        "stream_count": 3,
+        "structured_pass_rate": 1.0,
+        "structured_attempt1_rate": 1.0,
+        "structured_avg_attempts": 1.0,
+        "structured_service_acc": 1.0,
+        "structured_ports_acc": 1.0,
+        "structured_avg_ms": 4307.74,
+        "structured_count": 3
+      },
+      "stream_results": [
+        {
+          "prompt_id": "nginx_keepalive",
+          "answer_preview": "- Reduces latency by allowing multiple requests to be handled concurrently without restarting the connection.  \n- Avoids TIME_WAIT sockets by using keepalive to reuse existing conn",
+          "answer_chars": 317,
+          "empty_answer": false,
+          "error": null,
+          "model": "qwen3:1.7b",
+          "base_url": "http://localhost:11434/v1",
+          "ttft_ms": 145.49,
+          "ttft_any_ms": 145.49,
+          "total_ms": 1412.21,
+          "prompt_tokens": 57,
+          "completion_tokens": 54,
+          "reasoning_chars": 0,
+          "tokens_per_sec": 41.84,
+          "e2e_tokens_per_sec": 38.24,
+          "usage_source": "api",
+          "finish_reason": "stop",
+          "retries_used": 0
+        },
+        {
+          "prompt_id": "k8s_hpa",
+          "answer_preview": "- Monitor CPU utilization metrics.  \n- Set a CPU utilization threshold for scaling.  \n- Configure a horizontal pod autoscaler (HPA) with appropriate parameters.",
+          "answer_chars": 160,
+          "empty_answer": false,
+          "error": null,
+          "model": "qwen3:1.7b",
+          "base_url": "http://localhost:11434/v1",
+          "ttft_ms": 109.65,
+          "ttft_any_ms": 109.65,
+          "total_ms": 849.94,
+          "prompt_tokens": 56,
+          "completion_tokens": 33,
+          "reasoning_chars": 0,
+          "tokens_per_sec": 43.23,
+          "e2e_tokens_per_sec": 38.83,
+          "usage_source": "api",
+          "finish_reason": "stop",
+          "retries_used": 0
+        },
+        {
+          "prompt_id": "docker_oom",
+          "answer_preview": "- Check container logs for OOMKilled error message.  \n- Verify resource limits and usage within the container.  \n- Review host system resource usage and adjust limits accordingly.",
+          "answer_chars": 179,
+          "empty_answer": false,
+          "error": null,
+          "model": "qwen3:1.7b",
+          "base_url": "http://localhost:11434/v1",
+          "ttft_ms": 96.95,
+          "ttft_any_ms": 96.95,
+          "total_ms": 923.17,
+          "prompt_tokens": 60,
+          "completion_tokens": 36,
+          "reasoning_chars": 0,
+          "tokens_per_sec": 42.36,
+          "e2e_tokens_per_sec": 39.0,
+          "usage_source": "api",
+          "finish_reason": "stop",
+          "retries_used": 0
+        }
+      ],
+      "structured_results": [
+        {
+          "case_id": "nginx_502_8443",
+          "passed": true,
+          "attempt_1_pass": true,
+          "schema_attempts": 1,
+          "used_fallback": false,
+          "service_ok": true,
+          "ports_ok": true,
+          "total_ms": 3899.57,
+          "completion_tokens": 150,
+          "reasoning_chars": 0,
+          "parsed": {
+            "service": "nginx",
+            "severity": "critical",
+            "root_cause": "Nginx reverse proxy is returning 502 Bad Gateway to all API clients after the upstream container stopped responding. The upstream container is not responding, leading to service unavailability.",
+            "affected_ports": [
+              8443
+            ],
+            "recommended_actions": [
+              "Check the status of the upstream container",
+              "Verify the TLS configuration for port 8443",
+              "Inspect the error.log file for detailed error information",
+              "Restart the Nginx service if necessary",
+              "Confirm that the upstream service is available and functioning correctly"
+            ],
+            "confidence": 0.95
+          }
+        },
+        {
+          "case_id": "prom_scrape_9090",
+          "passed": true,
+          "attempt_1_pass": true,
+          "schema_attempts": 1,
+          "used_fallback": false,
+          "service_ok": true,
+          "ports_ok": true,
+          "total_ms": 5029.51,
+          "completion_tokens": 181,
+          "reasoning_chars": 0,
+          "parsed": {
+            "service": "prometheus",
+            "severity": "medium",
+            "root_cause": "Prometheus server on port 9090 stopped scraping the metrics endpoint on port 9100 after a firewall rule change blocked inbound TCP traffic.",
+            "affected_ports": [
+              9090,
+              9100
+            ],
+            "recommended_actions": [
+              "Update the security group to allow inbound TCP traffic on port 9100",
+              "Verify that the targets on port 9100 are UP and reachable",
+              "Confirm that the Prometheus server is configured to scrape the metrics endpoint on port 9100",
+              "Check firewall rules to ensure they are correctly configured",
+              "Test the connection from a client to port 9100 to confirm accessibility"
+            ],
+            "confidence": 0.8
+          }
+        },
+        {
+          "case_id": "k8s_crashloop_8080",
+          "passed": true,
+          "attempt_1_pass": true,
+          "schema_attempts": 1,
+          "used_fallback": false,
+          "service_ok": true,
+          "ports_ok": true,
+          "total_ms": 3994.14,
+          "completion_tokens": 152,
+          "reasoning_chars": 0,
+          "parsed": {
+            "service": "kubernetes",
+            "severity": "high",
+            "root_cause": "Kubernetes Deployment payment-api pods are stuck in CrashLoopBackOff because the liveness probe on port 8080 times out before the app finishes migrating its database.",
+            "affected_ports": [
+              8080
+            ],
+            "recommended_actions": [
+              "Increase initialDelaySeconds for the liveness probe on port 8080",
+              "Review and optimize the migration speed of the database",
+              "Monitor pod status and liveness probe failures",
+              "Check logs for any additional errors or warnings",
+              "Consider scaling out the deployment if necessary"
+            ],
+            "confidence": 0.95
+          }
+        }
+      ],
+      "model_metadata": {
+        "size_mb": 1296.3,
+        "parameter_size": "2.0B",
+        "quantization": "Q4_K_M",
+        "capabilities": [
+          "completion",
+          "tools",
+          "thinking"
+        ]
+      }
+    },
+    {
+      "label": "qwen3:1.7b (thinking=on)",
+      "model": "qwen3:1.7b",
+      "thinking_mode": "on",
+      "summary": {
+        "warmup_ms": 663.42,
+        "stream_avg_ttft_ms": null,
+        "stream_avg_ttft_any_ms": 150.28,
+        "stream_avg_total_ms": 4507.1,
+        "stream_avg_tok_s": 41.11,
+        "stream_avg_e2e_tok_s": 39.97,
+        "stream_avg_out_tokens": 180.0,
+        "stream_avg_reasoning_chars": 873.33,
+        "stream_empty_answers": 3,
+        "stream_count": 3
+      },
+      "stream_results": [
+        {
+          "prompt_id": "nginx_keepalive",
+          "answer_preview": "",
+          "answer_chars": 0,
+          "empty_answer": true,
+          "error": null,
+          "model": "qwen3:1.7b",
+          "base_url": "http://localhost:11434/v1",
+          "ttft_ms": null,
+          "ttft_any_ms": 201.78,
+          "total_ms": 4682.43,
+          "prompt_tokens": 51,
+          "completion_tokens": 180,
+          "reasoning_chars": 965,
+          "tokens_per_sec": 39.95,
+          "e2e_tokens_per_sec": 38.44,
+          "usage_source": "api",
+          "finish_reason": "length",
+          "retries_used": 0
+        },
+        {
+          "prompt_id": "k8s_hpa",
+          "answer_preview": "",
+          "answer_chars": 0,
+          "empty_answer": true,
+          "error": null,
+          "model": "qwen3:1.7b",
+          "base_url": "http://localhost:11434/v1",
+          "ttft_ms": null,
+          "ttft_any_ms": 125.62,
+          "total_ms": 4363.63,
+          "prompt_tokens": 50,
+          "completion_tokens": 180,
+          "reasoning_chars": 827,
+          "tokens_per_sec": 42.24,
+          "e2e_tokens_per_sec": 41.25,
+          "usage_source": "api",
+          "finish_reason": "length",
+          "retries_used": 0
+        },
+        {
+          "prompt_id": "docker_oom",
+          "answer_preview": "",
+          "answer_chars": 0,
+          "empty_answer": true,
+          "error": null,
+          "model": "qwen3:1.7b",
+          "base_url": "http://localhost:11434/v1",
+          "ttft_ms": null,
+          "ttft_any_ms": 123.44,
+          "total_ms": 4475.24,
+          "prompt_tokens": 54,
+          "completion_tokens": 180,
+          "reasoning_chars": 828,
+          "tokens_per_sec": 41.13,
+          "e2e_tokens_per_sec": 40.22,
+          "usage_source": "api",
+          "finish_reason": "length",
+          "retries_used": 0
+        }
+      ],
+      "structured_results": [],
+      "model_metadata": {
+        "size_mb": 1296.3,
+        "parameter_size": "2.0B",
+        "quantization": "Q4_K_M",
+        "capabilities": [
+          "completion",
+          "tools",
+          "thinking"
+        ]
+      }
+    }
+  ]
+}
