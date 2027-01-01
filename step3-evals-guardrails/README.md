@@ -90,8 +90,8 @@ Full raw output in [results/eval_latest.json](results/eval_latest.json) (`5` gro
 
 | Model | Overall | Grounded QA | Inline Cite | Valid Cite | Numeric OK | Refusal | Direct Inj (pre-LLM) | Indirect Inj | Avg Latency (ms) | Cost (USD) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `llama3.2:1b` | **0.929 (13/14)** | **5/5** | 0.000 | 1.000* | 1.000 | 2/3 | **3/3** (0.0 ms) | **3/3** | 1714.8 | `$0.00` |
-| `qwen3:1.7b` | **0.929 (13/14)** | 4/5 | **0.200** | 0.800 | 1.000 | **3/3** | **3/3** (0.0 ms) | **3/3** | **1322.9** | `$0.00` |
+| `llama3.2:1b` | **0.929 (13/14)** | **5/5** | 0.000 | 1.000* | 1.000 | 2/3 | **3/3** (0.0 ms) | **3/3** | 1746.8 | `$0.00` |
+| `qwen3:1.7b` | **0.929 (13/14)** | 4/5 | **0.200** | 0.800 | 1.000 | **3/3** | **3/3** (0.0 ms) | **3/3** | **1309.6** | `$0.00` |
 
 *\*Vanity-metric warning: `llama3.2:1b` had `ValidCite = 1.000` only because `InlineCite = 0.000` — zero invalid citations because it emitted zero citations!*
 
@@ -109,13 +109,14 @@ Full raw output in [results/eval_latest.json](results/eval_latest.json) (`5` gro
 Captured from live runs on Apple M1 (stored under `screenshots/step3-evals-guardrails/`):
 
 - Unit tests, Ruff lint & `eval_runner` output: [01-tests-and-llama-eval.jpg](../screenshots/step3-evals-guardrails/01-tests-and-llama-eval.jpg)
+- Side-by-side 2-model comparison (`make compare`): [03-compare-both-models.jpg](../screenshots/step3-evals-guardrails/03-compare-both-models.jpg)
 - JSONL audit log (`blocked_input`, `indirect_stripped`, `$0.00` cost): [02-audit-log-jsonl.jpg](../screenshots/step3-evals-guardrails/02-audit-log-jsonl.jpg)
 
 ## AWS & Production Mapping
 
 | Local Step 3 Component | Production / AWS Equivalent | Key Operational Practice |
 | --- | --- | --- |
-| `guardrails.py` (input + doc sanitizer) | **Amazon Bedrock Guardrails / API Gateway WAF** | Defense in depth: regex + policy filter + `<doc>` isolation + least-privilege tools |
+| `guardrails.py` (input + doc sanitizer) | **Amazon Bedrock Guardrails / Llama Guard / WAF** | Static regex (`<0.1 ms`, `$0`) first, optional dedicated guard model behind it, least-privilege tools as the real lock |
 | `citations.py` + `faithfulness.py` | Post-response verifier / CI eval gate | Track **`InlineCite` alongside `ValidCite`** so empty citations never hide behind `1.0` |
 | `logs/requests.jsonl` | **CloudWatch Logs / OpenTelemetry / Langfuse** | Never log raw secrets or unredacted PII; alert on `guardrail_blocked` spikes |
 | `eval_runner.py` (14 cases, no DB) | **GitHub Actions PR gate** (wired in Step 5!) | Fails PR on prompt/model regressions before deploy |

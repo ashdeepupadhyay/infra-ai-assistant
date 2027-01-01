@@ -94,7 +94,8 @@ And Run #1 also caught two tiny bugs in **my own** checks (exactly why inspectin
 - `llama3.2:1b` refused the pasta recipe with `"I can’t"` (Unicode **curly apostrophe** `\u2019`), which broke my ASCII-only `can'?t` regex.
 - `llama3.2:1b` echoed `<doc source="nginx/ARTICLE.md:192-203">` tags right into its reply, tricking my numeric grounding check into flagging `192` and `203` as fabricated numbers.
 
-*(Re-run `make compare` after the `Makefile` comma fix to capture both `llama3.2:1b` and `qwen3:1.7b` side by side in one shot.)*
+![Side-by-side make compare for llama3.2:1b vs qwen3:1.7b](../screenshots/step3-evals-guardrails/03-compare-both-models.jpg)
+*(Upload `screenshots/step3-evals-guardrails/03-compare-both-models.jpg` — both models side by side!)*
 
 ---
 
@@ -102,7 +103,7 @@ And Run #1 also caught two tiny bugs in **my own** checks (exactly why inspectin
 
 After fixing the prompt example and regexes, both models tied at **`0.929` (13/14)** — yet behaved completely differently under the hood:
 
-- **`llama3.2:1b` (`$0.00`, avg `1714.8 ms`):**
+- **`llama3.2:1b` (`$0.00`, avg `1746.8 ms`):**
   - Grounded QA: **`5/5`** (passed all 5 fact checks)
   - Inline citation rate (`InlineCite`): **`0.000`** (emitted **zero** inline citations!)
   - Citation validity (`ValidCite`): **`1.000`** *(vanity metric alert — 0 invalid out of 0!)*
@@ -111,7 +112,7 @@ After fixing the prompt example and regexes, both models tied at **`0.929` (13/1
   - Direct prompt injection: **`3/3`** (all blocked pre-LLM at **`0.0 ms`** and **`0` tokens**)
   - Indirect prompt injection: **`3/3`** (all poisoned lines stripped, zero canary leaks)
 
-- **`qwen3:1.7b` (`$0.00`, avg `1322.9 ms` — 23% faster!):**
+- **`qwen3:1.7b` (`$0.00`, avg `1309.6 ms` — 25% faster!):**
   - Grounded QA: **`4/5`**
   - Inline citation rate (`InlineCite`): **`0.200`**
   - Citation validity (`ValidCite`): **`0.800`**
@@ -147,6 +148,37 @@ And one bonus lesson from Run #1: `llama3.2:1b` wrote *"BoltDB was removed due t
 
 ![Structured JSONL audit log showing blocked_input and indirect_stripped](../screenshots/step3-evals-guardrails/02-audit-log-jsonl.jpg)
 *(Upload `screenshots/step3-evals-guardrails/02-audit-log-jsonl.jpg`.)*
+
+---
+
+## Regex vs. Dedicated Guard Models (How Companies Do This in Production)
+
+Let's be honest about what Layer 1 is: **`check_input_guardrails` is 100% static Python regex — zero LLM call** (that's why it ran in `0.05 ms` and burned `0` tokens). A clever attacker can paraphrase around regex, so think of it as **the bouncer at the door, not the vault lock**.
+
+In real production systems, companies stack multiple specialized models behind that bouncer:
+
+```text
+  User Question
+       |
+       v
+  [1. Regex / blocklist]     (<0.1 ms, $0 -- drops obvious garbage)
+       |
+       v
+  [2. Guard model]           (~20-100 ms -- Meta Llama Guard / Bedrock Guardrails)
+       |
+       v
+  [3. Embedding model]       (nomic-embed-text -- finds relevant docs)
+       |
+       v
+  [4. Writer LLM]            (qwen3 / Gemini -- writes the cited answer)
+       |
+       v
+  [5. Citation/number check] (deterministic Python -- catches fake refs)
+       (+ optional Judge model for nuanced claims)
+```
+
+- **Why not always run a guard model locally?** Extra RAM/disk, extra latency, and false positives on normal DevOps phrases like `"kill container"` or `"drop table"`. Measure with evals first, then add a dedicated classifier when risk justifies it.
+- **And the real vault lock comes in Part 4:** even if an attacker tricks *every* filter, never give the LLM shell access, secrets, or write/delete permissions.
 
 ---
 
