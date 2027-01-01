@@ -122,7 +122,15 @@ Example: doc #A is rank 2 in vector AND rank 2 in FTS:
 
 ---
 
-## 5. Retrieval Evaluation Metrics (`Hit@k`, `Recall@k`, `MRR`)
+## 5. What Is an "Eval" & What Does `eval.py` Do?
+
+In backend engineering, `pytest` checks that code still works after a change. An **eval** (= *evaluation*) is the **exact same idea for AI** — automated tests for search or answer quality using a fixed list of questions with known right answers.
+
+**What `eval.py` actually does (never calls `qwen3:1.7b`!):**
+1. Loads 18 fixed questions from `eval/questions.json`, each tagged with `expected_paths` and `must_contain` keywords.
+2. Runs all 18 questions in 3 modes: `vector` only, `fts` only, and `hybrid` (RRF).
+3. Scores every result with `Hit@1`, `Hit@3`, `Hit@5`, `Recall@5`, and `MRR`.
+4. Saves the summary to `results/eval_latest.json` so you can prove — with numbers — whether a future change helped or hurt.
 
 Measure **retrieval separately from generation**! If the right doc wasn't retrieved, blaming the LLM is pointless.
 
@@ -139,7 +147,22 @@ Quick intuition:
 
 ---
 
-## 6. Common Mistakes
+## 6. Choosing the Two Models in Production (Embedding vs. Writer)
+
+Production RAG systems almost always run **two separate models** (and sometimes a 3rd tiny *reranker* model):
+
+- **Swapping the writer (`qwen3:1.7b` → Gemini / Groq / OpenRouter):** **NO re-indexing needed!** Our `config.py` separates `BASE_URL`/`API_KEY`/`MODEL` (writer) from `EMBED_BASE_URL`/`EMBED_API_KEY`/`EMBED_MODEL`/`EMBED_DIM` (embeddings).
+- **How to pick the Embedding model (runs on every chunk + every query):**
+  - Optimize for **speed, cost, DB size, and search accuracy** (not chat fluency).
+  - Smaller vectors (`768` vs `3072` floats) use **4× less Postgres disk & HNSW RAM** and run faster.
+  - Pick based on *your own* `eval.py` (`Hit@5`, `MRR`) — because swapping it later forces a **full re-index**.
+- **How to pick the Writer model (runs only once at the end on `/ask`):**
+  - Optimize for **faithfulness** (doesn't invent facts), **citation/JSON following**, **latency**, **cost**, and **privacy**.
+  - Common production pattern: **model routing** — keep one embedding model, send easy questions to a cheap/fast writer, and route hard ones to a bigger model.
+
+---
+
+## 7. Common Mistakes
 
 1. **Indexing junk dirs** (`.terraform/`, `node_modules/`, lockfile changelogs).
 2. **Skipping line numbers** — without `file:start-end`, users can't verify whether the AI made something up.
@@ -149,7 +172,7 @@ Quick intuition:
 
 ---
 
-## 7. Interview Questions to Practice
+## 8. Interview Questions to Practice
 
 1. **How do you debug a RAG system that gives wrong answers?** (Split into two steps: *retrieval eval* — did the right chunk land in top-`k`? — vs. *generation eval* — did the LLM stay faithful to the retrieved chunk?)
 2. **Why Hybrid Search (vector + lexical) over vector-only?** (Exact tokens, error codes, flags, and env vars vs. semantic paraphrases.)

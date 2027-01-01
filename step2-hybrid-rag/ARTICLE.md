@@ -89,6 +89,7 @@ How docs enter Postgres, stay fresh, and handle model changes — in plain Engli
 - **When you ask a question:** your **raw question** (no `File:` wrapper needed) goes through the exact same `nomic-embed-text` model to create `query_vector`, and Postgres compares those 768 numbers against the saved `embedding` column.
 - **Lifecycle when docs change:** unchanged doc -> skipped in milliseconds (`150.67 ms` vs `22,597.27 ms` on run #1 — **150x faster**); edited/added doc -> only changed chunks get re-embedded and upserted; deleted doc -> stale rows are automatically deleted.
 - **Switching embedding models means re-indexing everything:** think of each embedding model as drawing its own private map — you can't compare GPS pins from two different maps. Swap `nomic-embed-text` for OpenAI or Bedrock, and you must re-embed all 300 chunks (`python -m step2_rag.cli index --force`, plus update `EMBED_DIM` / `vector(N)` if the vector size changes).
+- **Swapping the writer model (e.g. `qwen3:1.7b` -> Gemini) does NOT need re-indexing:** in production, the **embedding model** (small, fast, cheap librarian — chosen by `Hit@5`/`MRR` and DB RAM, since `3072` floats take 4x the space of `768`) and the **writer model** (chosen by honesty, citation-following, latency, and cost) are almost always two separate models configured independently.
 - **Trap #1: Hidden vendor docs inside `.terraform/`.** A naive `rglob("*.md")` swept up Terraform provider `CHANGELOG.md` files buried inside `.terraform/providers/`. Explicitly skipping `.git`, `.terraform`, `.venv`, and `node_modules` kept the corpus clean at exactly **29 real docs (300 chunks)**.
 - **Trap #2: Bash `# comments` pretending to be headings.** Tracking fenced code blocks inside the chunker keeps YAML/bash comments intact inside their snippet and preserves exact 1-indexed `start_line` and `end_line` citations (like `nginx/ARTICLE.md:194-200`).
 
@@ -96,7 +97,9 @@ How docs enter Postgres, stay fresh, and handle model changes — in plain Engli
 
 ## The 18-Question Eval: Vector vs. FTS vs. Hybrid RRF
 
-Instead of eyeballing two chat answers and declaring victory, I wrote a deterministic **18-question eval** across all `backend-infra` labs — split evenly into 3 categories:
+Think of an **eval** (= evaluation) as **`pytest` unit tests for AI quality**. Instead of eyeballing two chat answers and guessing *"feels better today"*, `eval.py` runs **18 fixed questions** from `eval/questions.json` (each labeled with its expected file and required keyword) across `vector`, `fts`, and `hybrid` — without calling `qwen3:1.7b` at all — and saves repeatable scores (`Hit@1`, `Hit@5`, `Recall@5`, `MRR`) to `results/eval_latest.json`.
+
+The 18 questions span all `backend-infra` labs, split evenly into 3 categories:
 
 - **6 Exact questions** (`max_fails=3`, `8443`, `SEMAPHORE_DB_DIALECT=sqlite`, `trivy-action@v0.36.0`, `limit_req_status 429`, `4318`/`16686`)
 - **6 Conceptual questions** (paraphrased without the exact config key — e.g., *"thundering herd when a hot cache expires"* -> `proxy_cache_lock`, *"operator applies emergency kubectl hotfix"* -> `selfHeal`)

@@ -82,6 +82,8 @@ sequenceDiagram
     ```
     *(If the new model uses a different number of dimensions, also update `EMBED_DIM` and `vector(N)` in [sql/init.sql](sql/init.sql).)*
 - **At search time:** the user's **raw question** (not wrapped in `File:`/`Section:`) goes through the exact same `nomic-embed-text` model to create `query_vector`, which Postgres compares against the saved `embedding` column.
+- **Swapping the writer LLM (e.g., `qwen3:1.7b` → Gemini):** requires **zero re-indexing** because `BASE_URL`/`API_KEY`/`MODEL` are kept completely separate from `EMBED_*` in [config.py](src/step2_rag/config.py). In production, teams almost always run a small, fast embedding model + a separate writer model chosen by evals (`Hit@5`/`MRR` for embeddings, faithfulness/cost/latency for the writer).
+- **What is an eval (`eval.py`)?** Automated unit tests for AI search quality: it runs the 18 fixed questions in [eval/questions.json](eval/questions.json) across `vector`, `fts`, and `hybrid` (without calling `qwen3:1.7b`), grades `Hit@k`/`Recall@k`/`MRR`, and saves [results/eval_latest.json](results/eval_latest.json) so future changes are measured instead of guessed.
 
 ## Setup & Commands
 
