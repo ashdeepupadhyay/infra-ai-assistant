@@ -80,11 +80,17 @@ Here is the plain-English translation of every moving part (yes — **one** Post
 
 ---
 
-## Two Data-Hygiene Traps Before Running a Single Query
+## Two Data-Hygiene Traps & The Full Indexing Lifecycle
 
+How docs enter Postgres, stay fresh, and handle model changes — in plain English:
+
+- **Read locally from disk (zero scraping):** the indexer walks `/Users/ashdeepupadhyay/repos/backend-infra` directly (`rglob("*.md")`, read-only) and saves every piece into one Postgres table called `doc_chunks`.
+- **Exact columns inside `doc_chunks`:** `(source_path, start_line, end_line)` acts as the unique ID so updates don't create duplicates; `heading` and `content` hold the text; `content_hash` (SHA-256) tracks whether text changed; `embedding` stores 768 floats from `nomic-embed-text` (we prepend `File:` + `Section:` via `embed_text` so chunks carry context); and Postgres auto-builds `tsv` for exact keyword matching.
+- **When you ask a question:** your **raw question** (no `File:` wrapper needed) goes through the exact same `nomic-embed-text` model to create `query_vector`, and Postgres compares those 768 numbers against the saved `embedding` column.
+- **Lifecycle when docs change:** unchanged doc -> skipped in milliseconds (`150.67 ms` vs `22,597.27 ms` on run #1 — **150x faster**); edited/added doc -> only changed chunks get re-embedded and upserted; deleted doc -> stale rows are automatically deleted.
+- **Switching embedding models means re-indexing everything:** think of each embedding model as drawing its own private map — you can't compare GPS pins from two different maps. Swap `nomic-embed-text` for OpenAI or Bedrock, and you must re-embed all 300 chunks (`python -m step2_rag.cli index --force`, plus update `EMBED_DIM` / `vector(N)` if the vector size changes).
 - **Trap #1: Hidden vendor docs inside `.terraform/`.** A naive `rglob("*.md")` swept up Terraform provider `CHANGELOG.md` files buried inside `.terraform/providers/`. Explicitly skipping `.git`, `.terraform`, `.venv`, and `node_modules` kept the corpus clean at exactly **29 real docs (300 chunks)**.
 - **Trap #2: Bash `# comments` pretending to be headings.** Tracking fenced code blocks inside the chunker keeps YAML/bash comments intact inside their snippet and preserves exact 1-indexed `start_line` and `end_line` citations (like `nginx/ARTICLE.md:194-200`).
-- **Bonus win — incremental SHA-256 hashing:** Re-running `make index` with no doc changes skipped all 300 chunks and finished in **`150.67 ms`** instead of `22,597.27 ms` (150x faster).
 
 ---
 

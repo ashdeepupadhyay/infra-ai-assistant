@@ -60,7 +60,12 @@ QUERY TIME (online):
   2. Maintain a breadcrumb stack (`Nginx Lab > Upstream`) and prepend `File:` + `Section:` into `embed_text` so every chunk carries its context when embedded.
   3. Pack/split oversized sections at `max_chars=1200` with `overlap_lines=2` so boundary lines aren't orphaned.
   4. Record exact 1-indexed `start_line` and `end_line` for citations (`nginx/ARTICLE.md:194-200`).
-- **Incremental indexing (`content_hash`):** Hash `(source_path, heading, content)` with SHA-256. On re-index, skip unchanged rows and delete stale keys. In our live run: `22.6s` initial → **`0.15s` unchanged re-index**.
+- **Document lifecycle (how we keep Postgres in sync with your docs):**
+  1. **First run (`make index`):** read all 29 `.md` files locally from disk → split into 300 chunks → create 768 numbers per chunk → save in `doc_chunks` (`22.6s`).
+  2. **Re-run with no edits:** SHA-256 `content_hash` matches → skip all 300 rows (`0.15s`).
+  3. **Edit or add a doc:** only the new/changed chunks get re-embedded and saved (upserted by `(source_path, start_line, end_line)`).
+  4. **Delete or shorten a doc:** leftover rows that no longer exist are automatically deleted.
+  5. **Swap embedding model:** old numbers can't be compared with new ones → re-embed everything with `cli index --force`.
 - **Data-hygiene gotcha:** Always exclude vendor/cache directories (`.git`, `.terraform`, `node_modules`, `.venv`). Our corpus had Terraform provider `CHANGELOG.md` files hiding inside `.terraform/providers/`.
 
 ---
@@ -74,7 +79,12 @@ QUERY TIME (online):
   (1.0 = identical direction, 0.0 = unrelated, -1.0 = opposite)
   ```
 - **HNSW vs. exact scan:** At 300 chunks, a sequential scan takes <1 ms. Creating an `hnsw (embedding vector_cosine_ops)` index prepares the schema for tens of thousands of chunks while staying millisecond-fast.
-- **Critical rule:** Never mix embeddings from two different models in the same column — their vector spaces are unrelated. Track `embed_model` and `embed_dim` together; changing models requires re-embedding (`make index --force` or CLI `--force`).
+- **Critical rule (when you change the embedding model):** Think of each embedding model as drawing its own **private map** — you cannot compare GPS pins from two different maps. If you swap `nomic-embed-text` for another model (like Bedrock Titan or OpenAI embeddings), you **must re-embed every single chunk** so all rows share the new map:
+  ```bash
+  PYTHONPATH=src ../.venv/bin/python -m step2_rag.cli index --force
+  ```
+  *(If the new model outputs a different number of numbers per chunk, also change `EMBED_DIM` and `vector(N)` in `sql/init.sql` and recreate the table/index.)*
+- **Subtle difference between chunks and questions:** When saving doc chunks, we send `embed_text` (`File: ...\nSection: ...\n\n<content>`) to `nomic-embed-text` so the model knows where the snippet came from. When a user asks a question, we send the **raw question text** directly (`embed_query(query)`). Both still go through the exact same `nomic-embed-text` model.
 
 ---
 

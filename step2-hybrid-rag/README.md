@@ -63,6 +63,26 @@ sequenceDiagram
     end
 ```
 
+## How Docs Are Loaded, Stored, and Kept Fresh (Plain English)
+
+- **Read locally from disk:** `make index` reads your 29 `.md` files straight from `/Users/ashdeepupadhyay/repos/backend-infra` (read-only, no HTTP fetch), skipping junk folders like `.terraform/` and `.git/`.
+- **Stored in one Postgres table (`doc_chunks`, see [sql/init.sql](sql/init.sql)):**
+  - `(source_path, start_line, end_line)` — unique ID for each chunk so re-runs update instead of duplicating.
+  - `heading` & `content` — the readable Markdown section text (up to `1200` chars, `2`-line overlap).
+  - `content_hash` — SHA-256 fingerprint used *only* to skip unchanged chunks on future runs.
+  - `embedding` (`vector(768)` + HNSW index) — 768 numbers from `nomic-embed-text` representing meaning (we embed `File:` + `Section:` + content via `embed_text` for extra context).
+  - `tsv` (`tsvector('simple')` + GIN index) — auto-built by Postgres for exact words, flags, and ports (`max_fails=3`, `8443`, `sqlite`).
+- **Full lifecycle (when docs or models change):**
+  - **Doc unchanged:** SHA-256 matches → skipped in milliseconds.
+  - **Doc added or edited:** only changed/new chunks are re-embedded and upserted.
+  - **Doc deleted:** stale rows are automatically removed from `doc_chunks`.
+  - **Switching embedding models** (e.g., `nomic-embed-text` → OpenAI/Bedrock): old and new models place meaning on totally different "maps," so you **must re-embed every chunk**:
+    ```bash
+    PYTHONPATH=src ../.venv/bin/python -m step2_rag.cli index --force
+    ```
+    *(If the new model uses a different number of dimensions, also update `EMBED_DIM` and `vector(N)` in [sql/init.sql](sql/init.sql).)*
+- **At search time:** the user's **raw question** (not wrapped in `File:`/`Section:`) goes through the exact same `nomic-embed-text` model to create `query_vector`, which Postgres compares against the saved `embedding` column.
+
 ## Setup & Commands
 
 ```bash
