@@ -1,0 +1,128 @@
+[
+  {
+    "id": "nginx_max_fails",
+    "category": "exact",
+    "question": "What does max_fails=3 fail_timeout=5s do in Nginx?",
+    "expected_paths": ["nginx/ARTICLE.md", "nginx/notes.md", "nginx/README.md"],
+    "must_contain": ["max_fails=3", "fail_timeout=5s"]
+  },
+  {
+    "id": "nginx_tls_8443",
+    "category": "exact",
+    "question": "What host port and TLS cipher did Nginx expose for HTTPS 8443?",
+    "expected_paths": ["nginx/ARTICLE-https-tls.md", "nginx/README.md"],
+    "must_contain": ["8443", "TLSv1.3"]
+  },
+  {
+    "id": "semaphore_sqlite",
+    "category": "exact",
+    "question": "SEMAPHORE_DB_DIALECT=sqlite vs bolt",
+    "expected_paths": ["ansible/ARTICLE-semaphore-ui.md", "ansible/README.md"],
+    "must_contain": ["SEMAPHORE_DB_DIALECT=sqlite"]
+  },
+  {
+    "id": "trivy_tag",
+    "category": "exact",
+    "question": "aquasecurity/trivy-action@v0.36.0 error 0.28.0",
+    "expected_paths": ["ci/ARTICLE.md", "ci/README.md"],
+    "must_contain": ["v0.36.0"]
+  },
+  {
+    "id": "nginx_rate_limit_429",
+    "category": "exact",
+    "question": "limit_req_status 429 instead of default 503",
+    "expected_paths": ["nginx/ARTICLE-rate-limit-cache.md", "nginx/README.md"],
+    "must_contain": ["limit_req_status 429"]
+  },
+  {
+    "id": "otel_ports_4318",
+    "category": "exact",
+    "question": "Jaeger OTLP HTTP port 4318 and UI port 16686",
+    "expected_paths": ["tracing/ARTICLE.md", "tracing/README.md"],
+    "must_contain": ["4318", "16686"]
+  },
+  {
+    "id": "nginx_keepalive_slow_concept",
+    "category": "conceptual",
+    "question": "Why did enabling persistent upstream connections initially hurt tail latency and how was that fixed?",
+    "expected_paths": ["nginx/ARTICLE-keepalive-perf.md", "nginx/notes-perf.md", "nginx/README.md"],
+    "must_contain": ["TCP_NODELAY"]
+  },
+  {
+    "id": "cache_stampede_concept",
+    "category": "conceptual",
+    "question": "How do I prevent a thundering herd when a hot cached response expires?",
+    "expected_paths": ["nginx/ARTICLE-rate-limit-cache.md", "nginx/README.md"],
+    "must_contain": ["proxy_cache_lock"]
+  },
+  {
+    "id": "argocd_hotfix_concept",
+    "category": "conceptual",
+    "question": "What happens if an operator applies an emergency manual fix inside Kubernetes while GitOps auto-sync is active?",
+    "expected_paths": ["argocd/ARTICLE.md", "argocd/README.md"],
+    "must_contain": ["selfHeal"]
+  },
+  {
+    "id": "k8s_hpa_formula_concept",
+    "category": "conceptual",
+    "question": "How does Kubernetes decide how many pods to scale up to when CPU usage spikes?",
+    "expected_paths": ["k8s/ARTICLE.md", "k8s/README.md"],
+    "must_contain": ["maxReplicas"]
+  },
+  {
+    "id": "terraform_aws_free_test_concept",
+    "category": "conceptual",
+    "question": "How can I unit test AWS infrastructure definitions locally without paying for a cloud account?",
+    "expected_paths": ["terraform/aws/ARTICLE.md", "terraform/aws/README.md"],
+    "must_contain": ["mock_provider"]
+  },
+  {
+    "id": "terraform_docker_drift_concept",
+    "category": "conceptual",
+    "question": "How does Terraform detect and heal a container deleted manually outside IaC?",
+    "expected_paths": ["terraform/docker/ARTICLE.md", "terraform/docker/README.md"],
+    "must_contain": ["drift"]
+  },
+  {
+    "id": "nginx_keepalive_mixed",
+    "category": "mixed",
+    "question": "Why does keepalive 32 alone do nothing when Python speaks HTTP/1.0?",
+    "expected_paths": ["nginx/ARTICLE-keepalive-perf.md", "nginx/notes-perf.md", "nginx/README.md"],
+    "must_contain": ["HTTP/1.0"]
+  },
+  {
+    "id": "observability_ports_mixed",
+    "category": "mixed",
+    "question": "Which ports do Prometheus and Grafana listen on and what does Prometheus scrape?",
+    "expected_paths": ["observability/README.md", "observability/ARTICLE.md"],
+    "must_contain": ["9090", "3000"]
+  },
+  {
+    "id": "deploy_rolling_zero_downtime",
+    "category": "mixed",
+    "question": "How do rolling updates prevent dropping below healthy capacity in Kubernetes and Ansible?",
+    "expected_paths": ["deployments/ARTICLE.md", "deployments/README.md"],
+    "must_contain": ["maxUnavailable", "max_fail_percentage"]
+  },
+  {
+    "id": "deploy_canary_weight",
+    "category": "mixed",
+    "question": "How do I send 10 percent canary traffic using Nginx ingress annotations?",
+    "expected_paths": ["deployments/ARTICLE.md", "deployments/README.md"],
+    "must_contain": ["canary-weight"]
+  },
+  {
+    "id": "nginx_aggressive_outage_mixed",
+    "category": "mixed",
+    "question": "Why did max_fails=1 with fail_timeout=30s cause a 96 percent 502 outage?",
+    "expected_paths": ["nginx/ARTICLE.md", "nginx/notes.md"],
+    "must_contain": ["502"]
+  },
+  {
+    "id": "ansible_safe_rollout_mixed",
+    "category": "mixed",
+    "question": "How do you run safe production Ansible rollouts with dry runs and canary groups?",
+    "expected_paths": ["ansible/README.md", "ansible/ARTICLE-semaphore-ui.md", "ansible/ARTICLE.md"],
+    "must_contain": ["--check --diff"]
+  }
+]

@@ -1,0 +1,1161 @@
+{
+  "timestamp_utc": "2026-12-31T09:32:39.867510+00:00",
+  "top_k": 5,
+  "rrf_k": 60,
+  "embed_model": "nomic-embed-text",
+  "question_count": 18,
+  "modes": {
+    "vector": {
+      "overall": {
+        "count": 18,
+        "hit_at_1": 0.7778,
+        "hit_at_3": 0.9444,
+        "hit_at_5": 0.9444,
+        "recall_at_5": 0.6574,
+        "mrr": 0.8611,
+        "avg_latency_ms": 93.66
+      },
+      "by_category": {
+        "conceptual": {
+          "count": 6,
+          "hit_at_1": 0.6667,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_5": 0.7222,
+          "mrr": 0.8333,
+          "avg_latency_ms": 42.71
+        },
+        "exact": {
+          "count": 6,
+          "hit_at_1": 0.8333,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_5": 0.6111,
+          "mrr": 0.9167,
+          "avg_latency_ms": 196.29
+        },
+        "mixed": {
+          "count": 6,
+          "hit_at_1": 0.8333,
+          "hit_at_3": 0.8333,
+          "hit_at_5": 0.8333,
+          "recall_at_5": 0.6389,
+          "mrr": 0.8333,
+          "avg_latency_ms": 41.99
+        }
+      },
+      "details": [
+        {
+          "id": "nginx_max_fails",
+          "category": "exact",
+          "question": "What does max_fails=3 fail_timeout=5s do in Nginx?",
+          "latency_ms": 899.18,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_k": 1.0,
+          "recall_at_k": 0.6667,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "top_citations": [
+            "nginx/notes.md:17-22",
+            "nginx/notes.md:35-44",
+            "nginx/notes.md:26-36",
+            "nginx/ARTICLE.md:194-200",
+            "nginx/notes.md:10-18"
+          ]
+        },
+        {
+          "id": "nginx_tls_8443",
+          "category": "exact",
+          "question": "What host port and TLS cipher did Nginx expose for HTTPS 8443?",
+          "latency_ms": 67.61,
+          "hit_at_1": 0.0,
+          "hit_at_3": 1.0,
+          "hit_at_k": 1.0,
+          "recall_at_k": 0.5,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "top_citations": [
+            "nginx/ARTICLE-https-tls.md:86-90",
+            "nginx/ARTICLE-https-tls.md:45-86",
+            "nginx/ARTICLE-https-tls.md:145-153",
+            "nginx/ARTICLE-https-tls.md:135-143",
+            "nginx/ARTICLE-https-tls.md:123-133"
+          ]
+        },
+        {
+          "id": "semaphore_sqlite",
+          "category": "exact",
+          "question": "SEMAPHORE_DB_DIALECT=sqlite vs bolt",
+          "latency_ms": 64.51,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_k": 1.0,
+          "recall_at_k": 0.5,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "top_citations": [
+            "ansible/ARTICLE-semaphore-ui.md:21-48",
+            "ansible/ARTICLE-semaphore-ui.md:156-158",
+            "ansible/ARTICLE-semaphore-ui.md:150-156",
+            "ansible/ARTICLE-semaphore-ui.md:128-134",
+            "ansible/ARTICLE-semaphore-ui.md:100-126"
+          ]
+        },
+        {
+          "id": "trivy_tag",
+          "category": "exact",
+          "question": "aquasecurity/trivy-action@v0.36.0 error 0.28.0",
+          "latency_ms": 53.12,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "top_citations": [
+            "ci/README.md:33-37",
+            "ci/README.md:16-21",
+            "ci/ARTICLE.md:32-50",
+            "ci/ARTICLE.md:52-65",
+            "ci/README.md:5-14"
+          ]
+        },
+        {
+          "id": "nginx_rate_limit_429",
+          "category": "exact",
+          "question": "limit_req_status 429 instead of default 503",
+          "latency_ms": 48.31,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_k": 1.0,
+          "recall_at_k": 0.5,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "top_citations": [
+            "nginx/ARTICLE-rate-limit-cache.md:67-71",
+            "nginx/ARTICLE-rate-limit-cache.md:136-144",
+            "nginx/ARTICLE-rate-limit-cache.md:58-65",
+            "nginx/ARTICLE-rate-limit-cache.md:130-134",
+            "nginx/ARTICLE-rate-limit-cache.md:22-59"
+          ]
+        },
+        {
+          "id": "otel_ports_4318",
+          "category": "exact",
+          "question": "Jaeger OTLP HTTP port 4318 and UI port 16686",
+          "latency_ms": 44.99,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_k": 1.0,
+          "recall_at_k": 0.5,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "top_citations": [
+            "tracing/README.md:7-16",
+            "tracing/README.md:1-5",
+            "tracing/README.md:18-24",
+            "tracing/README.md:68-76",
+            "tracing/README.md:50-61"
+          ]
+        },
+        {
+          "id": "nginx_keepalive_slow_concept",
+          "category": "conceptual",
+          "question": "Why did enabling persistent upstream connections initially hurt tail latency and how was that fixed?",
+          "latency_ms": 43.91,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_k": 1.0,
+          "recall_at_k": 0.3333,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "top_citations": [
+            "nginx/notes-perf.md:35-38",
+            "nginx/notes-perf.md:40-50",
+            "nginx/notes-perf.md:49-59",
+            "nginx/notes-perf.md:30-33",
+            "nginx/notes-perf.md:66-75"
+          ]
+        },
+        {
+          "id": "cache_stampede_concept",
+          "category": "conceptual",
+          "question": "How do I prevent a thundering herd when a hot cached response expires?",
+          "latency_ms": 44.71,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_k": 1.0,
+          "recall_at_k": 0.5,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "top_citations": [
+            "nginx/ARTICLE-rate-limit-cache.md:146-151",
+            "nginx/ARTICLE-rate-limit-cache.md:58-65",
+            "nginx/notes-perf.md:84-88",
+            "nginx/ARTICLE-keepalive-perf.md:94-100",
+            "nginx/notes-perf.md:66-75"
+          ]
+        },
+        {
+          "id": "argocd_hotfix_concept",
+          "category": "conceptual",
+          "question": "What happens if an operator applies an emergency manual fix inside Kubernetes while GitOps auto-sync is active?",
+          "latency_ms": 41.03,
+          "hit_at_1": 0.0,
+          "hit_at_3": 1.0,
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "top_citations": [
+            "argocd/ARTICLE.md:1-19",
+            "argocd/README.md:5-15",
+            "argocd/README.md:114-125",
+            "ci/README.md:23-31",
+            "argocd/ARTICLE.md:53-61"
+          ]
+        },
+        {
+          "id": "k8s_hpa_formula_concept",
+          "category": "conceptual",
+          "question": "How does Kubernetes decide how many pods to scale up to when CPU usage spikes?",
+          "latency_ms": 39.08,
+          "hit_at_1": 0.0,
+          "hit_at_3": 1.0,
+          "hit_at_k": 1.0,
+          "recall_at_k": 0.5,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "top_citations": [
+            "k8s/README.md:96-100",
+            "k8s/ARTICLE.md:81-87",
+            "k8s/README.md:87-97",
+            "k8s/ARTICLE.md:43-56",
+            "k8s/ARTICLE.md:58-79"
+          ]
+        },
+        {
+          "id": "terraform_aws_free_test_concept",
+          "category": "conceptual",
+          "question": "How can I unit test AWS infrastructure definitions locally without paying for a cloud account?",
+          "latency_ms": 41.69,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "top_citations": [
+            "terraform/aws/ARTICLE.md:1-17",
+            "terraform/aws/ARTICLE.md:30-36",
+            "terraform/aws/ARTICLE.md:59-68",
+            "terraform/aws/ARTICLE.md:103-110",
+            "terraform/aws/README.md:1-3"
+          ]
+        },
+        {
+          "id": "terraform_docker_drift_concept",
+          "category": "conceptual",
+          "question": "How does Terraform detect and heal a container deleted manually outside IaC?",
+          "latency_ms": 45.86,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "top_citations": [
+            "terraform/docker/ARTICLE.md:63-71",
+            "terraform/docker/ARTICLE.md:44-61",
+            "terraform/docker/ARTICLE.md:1-15",
+            "terraform/docker/README.md:12-31",
+            "terraform/docker/README.md:46-50"
+          ]
+        },
+        {
+          "id": "nginx_keepalive_mixed",
+          "category": "mixed",
+          "question": "Why does keepalive 32 alone do nothing when Python speaks HTTP/1.0?",
+          "latency_ms": 44.84,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_k": 1.0,
+          "recall_at_k": 0.3333,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "top_citations": [
+            "nginx/ARTICLE-keepalive-perf.md:40-55",
+            "nginx/ARTICLE-keepalive-perf.md:142-154",
+            "nginx/ARTICLE-keepalive-perf.md:57-94",
+            "nginx/ARTICLE-keepalive-perf.md:153-160",
+            "nginx/ARTICLE-keepalive-perf.md:94-100"
+          ]
+        },
+        {
+          "id": "observability_ports_mixed",
+          "category": "mixed",
+          "question": "Which ports do Prometheus and Grafana listen on and what does Prometheus scrape?",
+          "latency_ms": 42.44,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_k": 1.0,
+          "recall_at_k": 0.5,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "top_citations": [
+            "observability/README.md:18-28",
+            "observability/README.md:27-29",
+            "observability/README.md:1-3",
+            "observability/README.md:92-98",
+            "observability/README.md:31-49"
+          ]
+        },
+        {
+          "id": "deploy_rolling_zero_downtime",
+          "category": "mixed",
+          "question": "How do rolling updates prevent dropping below healthy capacity in Kubernetes and Ansible?",
+          "latency_ms": 40.32,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "top_citations": [
+            "deployments/ARTICLE.md:51-84",
+            "deployments/README.md:52-84",
+            "deployments/README.md:83-87",
+            "deployments/README.md:166-172",
+            "deployments/ARTICLE.md:37-49"
+          ]
+        },
+        {
+          "id": "deploy_canary_weight",
+          "category": "mixed",
+          "question": "How do I send 10 percent canary traffic using Nginx ingress annotations?",
+          "latency_ms": 41.32,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "top_citations": [
+            "deployments/README.md:120-145",
+            "deployments/ARTICLE.md:96-120",
+            "nginx/ARTICLE-rate-limit-cache.md:67-71",
+            "nginx/README.md:89-92",
+            "nginx/README.md:130-134"
+          ]
+        },
+        {
+          "id": "nginx_aggressive_outage_mixed",
+          "category": "mixed",
+          "question": "Why did max_fails=1 with fail_timeout=30s cause a 96 percent 502 outage?",
+          "latency_ms": 40.12,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "top_citations": [
+            "nginx/notes.md:26-36",
+            "nginx/notes.md:35-44",
+            "nginx/ARTICLE.md:194-200",
+            "nginx/notes.md:22-24",
+            "nginx/ARTICLE.md:186-195"
+          ]
+        },
+        {
+          "id": "ansible_safe_rollout_mixed",
+          "category": "mixed",
+          "question": "How do you run safe production Ansible rollouts with dry runs and canary groups?",
+          "latency_ms": 42.89,
+          "hit_at_1": 0.0,
+          "hit_at_3": 0.0,
+          "hit_at_k": 0.0,
+          "recall_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "top_citations": [
+            "deployments/README.md:166-172",
+            "deployments/ARTICLE.md:51-84",
+            "deployments/README.md:52-84",
+            "ansible/ARTICLE-semaphore-ui.md:133-137",
+            "deployments/ARTICLE.md:37-49"
+          ]
+        }
+      ]
+    },
+    "fts": {
+      "overall": {
+        "count": 18,
+        "hit_at_1": 0.3889,
+        "hit_at_3": 0.7222,
+        "hit_at_5": 0.8333,
+        "recall_at_5": 0.6018,
+        "mrr": 0.5685,
+        "avg_latency_ms": 16.86
+      },
+      "by_category": {
+        "conceptual": {
+          "count": 6,
+          "hit_at_1": 0.6667,
+          "hit_at_3": 0.8333,
+          "hit_at_5": 0.8333,
+          "recall_at_5": 0.5555,
+          "mrr": 0.75,
+          "avg_latency_ms": 17.91
+        },
+        "exact": {
+          "count": 6,
+          "hit_at_1": 0.1667,
+          "hit_at_3": 0.8333,
+          "hit_at_5": 0.8333,
+          "recall_at_5": 0.6389,
+          "mrr": 0.4722,
+          "avg_latency_ms": 16.43
+        },
+        "mixed": {
+          "count": 6,
+          "hit_at_1": 0.3333,
+          "hit_at_3": 0.5,
+          "hit_at_5": 0.8333,
+          "recall_at_5": 0.6111,
+          "mrr": 0.4833,
+          "avg_latency_ms": 16.23
+        }
+      },
+      "details": [
+        {
+          "id": "nginx_max_fails",
+          "category": "exact",
+          "question": "What does max_fails=3 fail_timeout=5s do in Nginx?",
+          "latency_ms": 17.53,
+          "hit_at_1": 0.0,
+          "hit_at_3": 1.0,
+          "hit_at_k": 1.0,
+          "recall_at_k": 0.3333,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "top_citations": [
+            "observability/ARTICLE.md:79-108",
+            "nginx/notes.md:35-44",
+            "nginx/ARTICLE-keepalive-perf.md:57-94",
+            "nginx/notes.md:10-18",
+            "nginx/notes.md:17-22"
+          ]
+        },
+        {
+          "id": "nginx_tls_8443",
+          "category": "exact",
+          "question": "What host port and TLS cipher did Nginx expose for HTTPS 8443?",
+          "latency_ms": 15.44,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "top_citations": [
+            "nginx/ARTICLE-https-tls.md:45-86",
+            "nginx/ARTICLE-https-tls.md:1-17",
+            "nginx/ARTICLE-https-tls.md:111-124",
+            "nginx/README.md:174-185",
+            "nginx/README.md:136-144"
+          ]
+        },
+        {
+          "id": "semaphore_sqlite",
+          "category": "exact",
+          "question": "SEMAPHORE_DB_DIALECT=sqlite vs bolt",
+          "latency_ms": 16.6,
+          "hit_at_1": 0.0,
+          "hit_at_3": 1.0,
+          "hit_at_k": 1.0,
+          "recall_at_k": 0.5,
+          "reciprocal_rank": 0.3333,
+          "first_relevant_rank": 3,
+          "top_citations": [
+            "ansible/ARTICLE-semaphore-ui.md:80-89",
+            "ansible/ARTICLE-semaphore-ui.md:89-98",
+            "ansible/ARTICLE-semaphore-ui.md:21-48",
+            "nginx/ARTICLE.md:120-131",
+            "nginx/notes.md:10-18"
+          ]
+        },
+        {
+          "id": "trivy_tag",
+          "category": "exact",
+          "question": "aquasecurity/trivy-action@v0.36.0 error 0.28.0",
+          "latency_ms": 16.62,
+          "hit_at_1": 0.0,
+          "hit_at_3": 1.0,
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "top_citations": [
+            "ansible/ARTICLE.md:58-77",
+            "ci/README.md:16-21",
+            "ci/ARTICLE.md:32-50",
+            "ansible/README.md:41-51",
+            "nginx/ARTICLE.md:207-222"
+          ]
+        },
+        {
+          "id": "nginx_rate_limit_429",
+          "category": "exact",
+          "question": "limit_req_status 429 instead of default 503",
+          "latency_ms": 15.72,
+          "hit_at_1": 0.0,
+          "hit_at_3": 1.0,
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "top_citations": [
+            "nginx/ARTICLE-keepalive-perf.md:142-154",
+            "nginx/ARTICLE-rate-limit-cache.md:22-59",
+            "nginx/ARTICLE-rate-limit-cache.md:67-71",
+            "nginx/ARTICLE-rate-limit-cache.md:100-130",
+            "nginx/README.md:94-101"
+          ]
+        },
+        {
+          "id": "otel_ports_4318",
+          "category": "exact",
+          "question": "Jaeger OTLP HTTP port 4318 and UI port 16686",
+          "latency_ms": 16.69,
+          "hit_at_1": 0.0,
+          "hit_at_3": 0.0,
+          "hit_at_k": 0.0,
+          "recall_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "top_citations": [
+            "ansible/ARTICLE-semaphore-ui.md:80-89",
+            "ansible/README.md:96-113",
+            "ansible/ARTICLE-semaphore-ui.md:1-19",
+            "ansible/ARTICLE-semaphore-ui.md:62-78",
+            "ansible/ARTICLE-semaphore-ui.md:89-98"
+          ]
+        },
+        {
+          "id": "nginx_keepalive_slow_concept",
+          "category": "conceptual",
+          "question": "Why did enabling persistent upstream connections initially hurt tail latency and how was that fixed?",
+          "latency_ms": 16.67,
+          "hit_at_1": 0.0,
+          "hit_at_3": 1.0,
+          "hit_at_k": 1.0,
+          "recall_at_k": 0.3333,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "top_citations": [
+            "observability/ARTICLE.md:40-68",
+            "nginx/notes-perf.md:35-38",
+            "nginx/ARTICLE.md:169-184",
+            "nginx/notes.md:64-68",
+            "nginx/ARTICLE.md:240-247"
+          ]
+        },
+        {
+          "id": "cache_stampede_concept",
+          "category": "conceptual",
+          "question": "How do I prevent a thundering herd when a hot cached response expires?",
+          "latency_ms": 23.79,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_k": 1.0,
+          "recall_at_k": 0.5,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "top_citations": [
+            "nginx/ARTICLE-rate-limit-cache.md:146-151",
+            "demo-app/README.md:28-60",
+            "nginx/ARTICLE-https-tls.md:123-133",
+            "nginx/ARTICLE-rate-limit-cache.md:22-59",
+            "nginx/ARTICLE.md:221-228"
+          ]
+        },
+        {
+          "id": "argocd_hotfix_concept",
+          "category": "conceptual",
+          "question": "What happens if an operator applies an emergency manual fix inside Kubernetes while GitOps auto-sync is active?",
+          "latency_ms": 20.09,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "top_citations": [
+            "argocd/ARTICLE.md:53-61",
+            "argocd/ARTICLE.md:1-19",
+            "argocd/ARTICLE.md:61-65",
+            "argocd/README.md:5-15",
+            "argocd/README.md:53-62"
+          ]
+        },
+        {
+          "id": "k8s_hpa_formula_concept",
+          "category": "conceptual",
+          "question": "How does Kubernetes decide how many pods to scale up to when CPU usage spikes?",
+          "latency_ms": 15.09,
+          "hit_at_1": 0.0,
+          "hit_at_3": 0.0,
+          "hit_at_k": 0.0,
+          "recall_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "top_citations": [
+            "k8s/ARTICLE.md:1-17",
+            "k8s/README.md:49-70",
+            "k8s/ARTICLE.md:58-79",
+            "k8s/README.md:87-97",
+            "k8s/ARTICLE.md:19-28"
+          ]
+        },
+        {
+          "id": "terraform_aws_free_test_concept",
+          "category": "conceptual",
+          "question": "How can I unit test AWS infrastructure definitions locally without paying for a cloud account?",
+          "latency_ms": 16.26,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_k": 1.0,
+          "recall_at_k": 0.5,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "top_citations": [
+            "terraform/aws/ARTICLE.md:1-17",
+            "terraform/aws/ARTICLE.md:70-74",
+            "terraform/aws/ARTICLE.md:59-68",
+            "terraform/aws/ARTICLE.md:30-36",
+            "terraform/aws/ARTICLE.md:38-57"
+          ]
+        },
+        {
+          "id": "terraform_docker_drift_concept",
+          "category": "conceptual",
+          "question": "How does Terraform detect and heal a container deleted manually outside IaC?",
+          "latency_ms": 15.59,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "top_citations": [
+            "terraform/docker/ARTICLE.md:44-61",
+            "terraform/docker/README.md:12-31",
+            "terraform/docker/ARTICLE.md:1-15",
+            "terraform/docker/ARTICLE.md:32-42",
+            "terraform/aws/ARTICLE.md:1-17"
+          ]
+        },
+        {
+          "id": "nginx_keepalive_mixed",
+          "category": "mixed",
+          "question": "Why does keepalive 32 alone do nothing when Python speaks HTTP/1.0?",
+          "latency_ms": 18.15,
+          "hit_at_1": 0.0,
+          "hit_at_3": 1.0,
+          "hit_at_k": 1.0,
+          "recall_at_k": 0.6667,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "top_citations": [
+            "ansible/ARTICLE.md:58-77",
+            "nginx/ARTICLE-keepalive-perf.md:57-94",
+            "nginx/notes-perf.md:15-26",
+            "nginx/ARTICLE-keepalive-perf.md:40-55",
+            "ci/ARTICLE.md:32-50"
+          ]
+        },
+        {
+          "id": "observability_ports_mixed",
+          "category": "mixed",
+          "question": "Which ports do Prometheus and Grafana listen on and what does Prometheus scrape?",
+          "latency_ms": 15.49,
+          "hit_at_1": 0.0,
+          "hit_at_3": 0.0,
+          "hit_at_k": 1.0,
+          "recall_at_k": 0.5,
+          "reciprocal_rank": 0.2,
+          "first_relevant_rank": 5,
+          "top_citations": [
+            "observability/ARTICLE.md:79-108",
+            "observability/README.md:69-81",
+            "observability/README.md:80-87",
+            "observability/ARTICLE.md:110-121",
+            "observability/ARTICLE.md:123-141"
+          ]
+        },
+        {
+          "id": "deploy_rolling_zero_downtime",
+          "category": "mixed",
+          "question": "How do rolling updates prevent dropping below healthy capacity in Kubernetes and Ansible?",
+          "latency_ms": 17.01,
+          "hit_at_1": 0.0,
+          "hit_at_3": 0.0,
+          "hit_at_k": 1.0,
+          "recall_at_k": 0.5,
+          "reciprocal_rank": 0.2,
+          "first_relevant_rank": 5,
+          "top_citations": [
+            "ansible/README.md:80-87",
+            "ansible/README.md:29-39",
+            "ansible/README.md:5-15",
+            "deployments/ARTICLE.md:1-25",
+            "deployments/ARTICLE.md:51-84"
+          ]
+        },
+        {
+          "id": "deploy_canary_weight",
+          "category": "mixed",
+          "question": "How do I send 10 percent canary traffic using Nginx ingress annotations?",
+          "latency_ms": 14.89,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "top_citations": [
+            "deployments/README.md:120-145",
+            "deployments/ARTICLE.md:96-120",
+            "nginx/ARTICLE-rate-limit-cache.md:22-59",
+            "deployments/README.md:166-172",
+            "nginx/ARTICLE.md:207-222"
+          ]
+        },
+        {
+          "id": "nginx_aggressive_outage_mixed",
+          "category": "mixed",
+          "question": "Why did max_fails=1 with fail_timeout=30s cause a 96 percent 502 outage?",
+          "latency_ms": 15.97,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "top_citations": [
+            "nginx/ARTICLE.md:186-195",
+            "nginx/notes.md:26-36",
+            "nginx/notes.md:10-18",
+            "nginx/notes.md:35-44",
+            "nginx/ARTICLE.md:194-200"
+          ]
+        },
+        {
+          "id": "ansible_safe_rollout_mixed",
+          "category": "mixed",
+          "question": "How do you run safe production Ansible rollouts with dry runs and canary groups?",
+          "latency_ms": 15.86,
+          "hit_at_1": 0.0,
+          "hit_at_3": 0.0,
+          "hit_at_k": 0.0,
+          "recall_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "top_citations": [
+            "ansible/README.md:29-39",
+            "ansible/README.md:80-87",
+            "ansible/ARTICLE.md:58-77",
+            "ansible/README.md:96-113",
+            "deployments/ARTICLE.md:96-120"
+          ]
+        }
+      ]
+    },
+    "hybrid": {
+      "overall": {
+        "count": 18,
+        "hit_at_1": 0.8333,
+        "hit_at_3": 0.8889,
+        "hit_at_5": 1.0,
+        "recall_at_5": 0.75,
+        "mrr": 0.8861,
+        "avg_latency_ms": 62.38
+      },
+      "by_category": {
+        "conceptual": {
+          "count": 6,
+          "hit_at_1": 0.6667,
+          "hit_at_3": 0.8333,
+          "hit_at_5": 1.0,
+          "recall_at_5": 0.6389,
+          "mrr": 0.7917,
+          "avg_latency_ms": 63.48
+        },
+        "exact": {
+          "count": 6,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_5": 0.7778,
+          "mrr": 1.0,
+          "avg_latency_ms": 67.89
+        },
+        "mixed": {
+          "count": 6,
+          "hit_at_1": 0.8333,
+          "hit_at_3": 0.8333,
+          "hit_at_5": 1.0,
+          "recall_at_5": 0.8333,
+          "mrr": 0.8667,
+          "avg_latency_ms": 55.77
+        }
+      },
+      "details": [
+        {
+          "id": "nginx_max_fails",
+          "category": "exact",
+          "question": "What does max_fails=3 fail_timeout=5s do in Nginx?",
+          "latency_ms": 64.61,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_k": 1.0,
+          "recall_at_k": 0.6667,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "top_citations": [
+            "nginx/notes.md:35-44",
+            "nginx/notes.md:17-22",
+            "nginx/notes.md:10-18",
+            "nginx/ARTICLE.md:194-200",
+            "nginx/ARTICLE.md:199-205"
+          ]
+        },
+        {
+          "id": "nginx_tls_8443",
+          "category": "exact",
+          "question": "What host port and TLS cipher did Nginx expose for HTTPS 8443?",
+          "latency_ms": 75.25,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_k": 1.0,
+          "recall_at_k": 0.5,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "top_citations": [
+            "nginx/ARTICLE-https-tls.md:45-86",
+            "nginx/ARTICLE-https-tls.md:86-90",
+            "nginx/ARTICLE-https-tls.md:111-124",
+            "nginx/ARTICLE-https-tls.md:145-153",
+            "nginx/ARTICLE-https-tls.md:1-17"
+          ]
+        },
+        {
+          "id": "semaphore_sqlite",
+          "category": "exact",
+          "question": "SEMAPHORE_DB_DIALECT=sqlite vs bolt",
+          "latency_ms": 67.96,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_k": 1.0,
+          "recall_at_k": 0.5,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "top_citations": [
+            "ansible/ARTICLE-semaphore-ui.md:21-48",
+            "ansible/ARTICLE-semaphore-ui.md:89-98",
+            "ansible/ARTICLE-semaphore-ui.md:150-156",
+            "ansible/ARTICLE-semaphore-ui.md:80-89",
+            "ansible/ARTICLE-semaphore-ui.md:156-158"
+          ]
+        },
+        {
+          "id": "trivy_tag",
+          "category": "exact",
+          "question": "aquasecurity/trivy-action@v0.36.0 error 0.28.0",
+          "latency_ms": 60.39,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "top_citations": [
+            "ci/README.md:16-21",
+            "ci/ARTICLE.md:32-50",
+            "ci/README.md:33-37",
+            "ci/ARTICLE.md:52-65",
+            "ci/ARTICLE.md:1-17"
+          ]
+        },
+        {
+          "id": "nginx_rate_limit_429",
+          "category": "exact",
+          "question": "limit_req_status 429 instead of default 503",
+          "latency_ms": 71.87,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "top_citations": [
+            "nginx/ARTICLE-rate-limit-cache.md:67-71",
+            "nginx/ARTICLE-rate-limit-cache.md:22-59",
+            "nginx/README.md:94-101",
+            "nginx/ARTICLE-rate-limit-cache.md:136-144",
+            "nginx/notes-perf.md:84-88"
+          ]
+        },
+        {
+          "id": "otel_ports_4318",
+          "category": "exact",
+          "question": "Jaeger OTLP HTTP port 4318 and UI port 16686",
+          "latency_ms": 67.25,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "top_citations": [
+            "tracing/README.md:7-16",
+            "tracing/README.md:18-24",
+            "tracing/ARTICLE.md:70-83",
+            "tracing/README.md:68-76",
+            "tracing/ARTICLE.md:85-94"
+          ]
+        },
+        {
+          "id": "nginx_keepalive_slow_concept",
+          "category": "conceptual",
+          "question": "Why did enabling persistent upstream connections initially hurt tail latency and how was that fixed?",
+          "latency_ms": 70.94,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_k": 1.0,
+          "recall_at_k": 0.3333,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "top_citations": [
+            "nginx/notes-perf.md:35-38",
+            "nginx/notes-perf.md:40-50",
+            "nginx/notes-perf.md:30-33",
+            "nginx/notes-perf.md:49-59",
+            "nginx/notes-perf.md:84-88"
+          ]
+        },
+        {
+          "id": "cache_stampede_concept",
+          "category": "conceptual",
+          "question": "How do I prevent a thundering herd when a hot cached response expires?",
+          "latency_ms": 70.41,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_k": 1.0,
+          "recall_at_k": 0.5,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "top_citations": [
+            "nginx/ARTICLE-rate-limit-cache.md:146-151",
+            "nginx/ARTICLE-rate-limit-cache.md:130-134",
+            "nginx/ARTICLE-rate-limit-cache.md:1-20",
+            "demo-app/README.md:28-60",
+            "nginx/ARTICLE-rate-limit-cache.md:58-65"
+          ]
+        },
+        {
+          "id": "argocd_hotfix_concept",
+          "category": "conceptual",
+          "question": "What happens if an operator applies an emergency manual fix inside Kubernetes while GitOps auto-sync is active?",
+          "latency_ms": 69.2,
+          "hit_at_1": 0.0,
+          "hit_at_3": 1.0,
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "top_citations": [
+            "argocd/ARTICLE.md:1-19",
+            "argocd/ARTICLE.md:53-61",
+            "argocd/README.md:5-15",
+            "ci/README.md:23-31",
+            "argocd/ARTICLE.md:61-65"
+          ]
+        },
+        {
+          "id": "k8s_hpa_formula_concept",
+          "category": "conceptual",
+          "question": "How does Kubernetes decide how many pods to scale up to when CPU usage spikes?",
+          "latency_ms": 65.81,
+          "hit_at_1": 0.0,
+          "hit_at_3": 0.0,
+          "hit_at_k": 1.0,
+          "recall_at_k": 0.5,
+          "reciprocal_rank": 0.25,
+          "first_relevant_rank": 4,
+          "top_citations": [
+            "k8s/README.md:96-100",
+            "k8s/README.md:87-97",
+            "k8s/ARTICLE.md:58-79",
+            "k8s/ARTICLE.md:81-87",
+            "k8s/ARTICLE.md:1-17"
+          ]
+        },
+        {
+          "id": "terraform_aws_free_test_concept",
+          "category": "conceptual",
+          "question": "How can I unit test AWS infrastructure definitions locally without paying for a cloud account?",
+          "latency_ms": 53.94,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_k": 1.0,
+          "recall_at_k": 0.5,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "top_citations": [
+            "terraform/aws/ARTICLE.md:1-17",
+            "terraform/aws/ARTICLE.md:30-36",
+            "terraform/aws/ARTICLE.md:59-68",
+            "terraform/aws/ARTICLE.md:103-110",
+            "terraform/aws/ARTICLE.md:70-74"
+          ]
+        },
+        {
+          "id": "terraform_docker_drift_concept",
+          "category": "conceptual",
+          "question": "How does Terraform detect and heal a container deleted manually outside IaC?",
+          "latency_ms": 50.57,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "top_citations": [
+            "terraform/docker/ARTICLE.md:44-61",
+            "terraform/docker/README.md:12-31",
+            "terraform/docker/ARTICLE.md:1-15",
+            "terraform/docker/ARTICLE.md:32-42",
+            "terraform/docker/ARTICLE.md:63-71"
+          ]
+        },
+        {
+          "id": "nginx_keepalive_mixed",
+          "category": "mixed",
+          "question": "Why does keepalive 32 alone do nothing when Python speaks HTTP/1.0?",
+          "latency_ms": 49.42,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_k": 1.0,
+          "recall_at_k": 0.6667,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "top_citations": [
+            "nginx/ARTICLE-keepalive-perf.md:40-55",
+            "nginx/ARTICLE-keepalive-perf.md:57-94",
+            "nginx/ARTICLE-keepalive-perf.md:142-154",
+            "ansible/ARTICLE.md:19-32",
+            "nginx/notes-perf.md:40-50"
+          ]
+        },
+        {
+          "id": "observability_ports_mixed",
+          "category": "mixed",
+          "question": "Which ports do Prometheus and Grafana listen on and what does Prometheus scrape?",
+          "latency_ms": 48.51,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "top_citations": [
+            "observability/README.md:18-28",
+            "observability/ARTICLE.md:79-108",
+            "observability/ARTICLE.md:110-121",
+            "observability/ARTICLE.md:123-141",
+            "observability/README.md:31-49"
+          ]
+        },
+        {
+          "id": "deploy_rolling_zero_downtime",
+          "category": "mixed",
+          "question": "How do rolling updates prevent dropping below healthy capacity in Kubernetes and Ansible?",
+          "latency_ms": 51.05,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "top_citations": [
+            "deployments/ARTICLE.md:51-84",
+            "deployments/README.md:52-84",
+            "deployments/ARTICLE.md:1-25",
+            "ansible/ARTICLE.md:1-17",
+            "ansible/README.md:80-87"
+          ]
+        },
+        {
+          "id": "deploy_canary_weight",
+          "category": "mixed",
+          "question": "How do I send 10 percent canary traffic using Nginx ingress annotations?",
+          "latency_ms": 58.05,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "top_citations": [
+            "deployments/README.md:120-145",
+            "deployments/ARTICLE.md:96-120",
+            "nginx/ARTICLE-rate-limit-cache.md:22-59",
+            "nginx/ARTICLE.md:120-131",
+            "nginx/README.md:82-90"
+          ]
+        },
+        {
+          "id": "nginx_aggressive_outage_mixed",
+          "category": "mixed",
+          "question": "Why did max_fails=1 with fail_timeout=30s cause a 96 percent 502 outage?",
+          "latency_ms": 64.15,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "top_citations": [
+            "nginx/notes.md:26-36",
+            "nginx/ARTICLE.md:186-195",
+            "nginx/notes.md:35-44",
+            "nginx/ARTICLE.md:194-200",
+            "nginx/notes.md:10-18"
+          ]
+        },
+        {
+          "id": "ansible_safe_rollout_mixed",
+          "category": "mixed",
+          "question": "How do you run safe production Ansible rollouts with dry runs and canary groups?",
+          "latency_ms": 63.47,
+          "hit_at_1": 0.0,
+          "hit_at_3": 0.0,
+          "hit_at_k": 1.0,
+          "recall_at_k": 0.3333,
+          "reciprocal_rank": 0.2,
+          "first_relevant_rank": 5,
+          "top_citations": [
+            "deployments/ARTICLE.md:96-120",
+            "deployments/README.md:120-145",
+            "ansible/ARTICLE-semaphore-ui.md:128-134",
+            "deployments/ARTICLE.md:86-94",
+            "ansible/README.md:125-129"
+          ]
+        }
+      ]
+    }
+  }
+}
