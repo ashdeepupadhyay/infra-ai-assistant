@@ -1,0 +1,18 @@
+[project]
+name = "step3-evals-guardrails"
+version = "0.1.0"
+description = "Step 3: Faithfulness checks, citation verification, refusal & prompt-injection guardrails, cost/latency logging, and model comparisons."
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]

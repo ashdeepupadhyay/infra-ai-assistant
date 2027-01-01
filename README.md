@@ -10,7 +10,7 @@ The end goal is an AI assistant grounded in real Docker, Nginx, TLS, keep-alive,
 | --- | --- | --- | --- | --- | --- |
 | **Step 1** | LLM API Fundamentals (OpenAI-compat client, SSE streaming, TTFT & tok/s, retries, strict Pydantic JSON, `qwen3` thinking tokens, 3-model benchmark) | Completed | [step1-llm-basics/README.md](step1-llm-basics/README.md) | [step1-llm-basics/notes.md](step1-llm-basics/notes.md) | [step1-llm-basics/ARTICLE.md](step1-llm-basics/ARTICLE.md) |
 | **Step 2** | Hybrid RAG + Early Retrieval Evals (`pgvector` + Postgres FTS + RRF + Hit@k/Recall@k/MRR) | Completed | [step2-hybrid-rag/README.md](step2-hybrid-rag/README.md) | [step2-hybrid-rag/notes.md](step2-hybrid-rag/notes.md) | [step2-hybrid-rag/ARTICLE.md](step2-hybrid-rag/ARTICLE.md) |
-| **Step 3** | Evals & Guardrails (faithfulness, citations, refusals, prompt-injection tests, local vs cloud) | Planned | — | — | — |
+| **Step 3** | Evals & Guardrails (faithfulness, citations, refusals, prompt-injection tests, local vs cloud) | Completed | [step3-evals-guardrails/README.md](step3-evals-guardrails/README.md) | [step3-evals-guardrails/notes.md](step3-evals-guardrails/notes.md) | [step3-evals-guardrails/ARTICLE.md](step3-evals-guardrails/ARTICLE.md) |
 | **Step 4** | Safe Read-Only Mini-Agent (allowlisted tools, Pydantic validation, path-traversal blocking, `max_steps`, audit log) | Planned | — | — | — |
 | **Step 5** | Productionize (FastAPI SSE, Docker Compose, Redis cache, Prometheus metrics, GitHub Actions CI) | Planned | — | — | — |
 
