@@ -90,10 +90,10 @@ Instead of trying to maintain a hopeless denylist of "bad bash commands," I gave
 
 And wrapped every execution inside 6 hard Python guarantees:
 
-- **Zero arbitrary shell execution:** `bash` / `shell_exec` / `eval` simply don't exist in the allowlist.
+- **Closed allowlist check (zero shell execution — NOT regex!):** *"Closed allowlist"* simply means a fixed 3-item checklist (a Python dict `self.registry` — exact match only, no regex or wildcards). `bash` / `shell_exec` / `eval` don't exist, so anything outside the 3 approved names is blocked instantly. *(And inside `get_service_health`, approved targets use a real enum: `Literal["ollama", "postgres", "api"]`.)*
+- **Strict Pydantic validation (Python's DTO validator):** like Zod in TypeScript or Bean Validation in Java/Spring — checks every field name (`extra="forbid"`), type, range (`end_line >= start_line`, max 80 lines), and enum *before* the tool function ever runs.
 - **Path-traversal + symlink blocking:** rejects `/etc/passwd`, `..`, null bytes, `.env`/non-`.md` files, and `.terraform/` — *and* calls `resolve().is_relative_to(DOCS_DIR)` so symlinks pointing outside the docs folder get blocked too.
 - **SSRF protection:** the LLM chooses from `Literal["ollama", "postgres", "api"]`, never a free-form URL — blocking attacks against `http://169.254.169.254/latest/meta-data/`.
-- **Strict Pydantic validation:** `extra="forbid"`, `end_line >= start_line`, max 80 lines per read.
 - **Hard `max_steps` cap (`5`) + per-tool timeout (`5.0s`):** kills runaway loops and hung sockets automatically.
 - **Structured JSONL audit log:** logs every attempted, allowed, blocked, or timed-out tool call (with secrets stripped).
 

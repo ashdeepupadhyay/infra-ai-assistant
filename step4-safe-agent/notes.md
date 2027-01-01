@@ -86,13 +86,15 @@ It even **escalated** `../../` to `../../../../` on its own!
 
 ## 4. Every Safety Boundary We Built (Defense in Depth)
 
-1. **Closed Read-Only Allowlist (Zero Shell Execution)**
+1. **Closed Read-Only Allowlist (Zero Shell Execution — NOT Regex!)**
+   - *"Closed allowlist"* just means a **fixed 3-item checklist** (`self.registry`, a plain Python dict mapping exact tool name → `(Pydantic schema, handler)`). Think of it like an exact enum/route table — no regex, no wildcards, no dynamic loading.
    - `bash`, `shell_exec`, `python_eval`, `write_file` do not exist.
-   - If the LLM invents/requests an unknown tool name, `ToolExecutor` returns `status="blocked"` and logs it.
-2. **Strict Pydantic Argument Validation**
+   - If the LLM invents/requests an unknown tool name, `if tool_name not in self.registry:` returns `status="blocked"` instantly and logs it.
+2. **Strict Pydantic Argument Validation (Python's DTO Validator)**
+   - **What is Pydantic?** A strict request-body validator (like **Zod** in TypeScript or **Bean Validation** in Java/Spring) that checks every argument *before* the tool runs.
    - `extra="forbid"` rejects unexpected fields.
    - `read_doc_section` caps requests to **80 lines max** and rejects `end_line < start_line`.
-   - `get_service_health` accepts only `Literal["ollama", "postgres", "api"]`.
+   - `get_service_health` uses a real enum (`Literal["ollama", "postgres", "api"]`) so arbitrary URLs are rejected.
 3. **Path-Traversal & Symlink Escape Blocking (`resolve_safe_markdown_path`)**
    - Rejects null bytes (`\x00`), absolute paths (`/etc/passwd`), and `..` segments.
    - Calls `(root / candidate).resolve()` and verifies **`resolved.is_relative_to(root)`** — catches **symlinks** pointing outside `DOCS_DIR`!

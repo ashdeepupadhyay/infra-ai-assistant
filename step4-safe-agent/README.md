@@ -14,7 +14,8 @@ An **agent** is simply a normal **`for step in range(max_steps):` loop** where t
 | --- | --- |
 | **Tool / function calling** | LLM returns structured JSON saying *"please call `search_docs(...)`"* — it never executes code itself |
 | **ReAct loop** | A capped `for` loop: ask LLM → run requested read-only function → send JSON result back → repeat |
-| **Closed allowlist** | Explicit RBAC / route table — `shell_exec`/`bash` simply do not exist |
+| **Closed allowlist** | Fixed 3-item checklist (a Python dict — **not regex**). "Closed" = nothing outside these 3 exact tool names is accepted |
+| **Pydantic validation** | Strict DTO / request-body validator (like Zod or Java Bean Validation) checking field names, types, ranges, and enums *before* running a tool |
 | **Path-traversal guard** | `resolve().is_relative_to(DOCS_DIR)` + `.md`-only + no `..`/symlinks/null bytes |
 | **SSRF-safe enum** | `Literal["ollama", "postgres", "api"]` mapped to hardcoded local targets (never raw URLs) |
 | **`max_steps` cap** | Circuit breaker / loop limit (`5` max) so a confused model can't burn tokens forever |
