@@ -14,7 +14,37 @@ Every AI app eventually turns back into **normal backend engineering**. In Step 
 
 ---
 
-## 1. Exact vs. Semantic Caching (and Why Redis Fails Open)
+## 1. Why Redis? Cache-Aside Architecture, Exact vs. Semantic Caching, and Fail-Open
+
+**4 reasons Redis earns its spot in production:**
+1. **Speed:** turns a `4–10s` MISS (`embed + Postgres + Ollama`) into a **`~1–3 ms`** RAM HIT.
+2. **Cost & rate-limit protection:** stops repeated FAQ questions from wasting local CPU/GPU or paid cloud tokens (`429` limits).
+3. **Shared across replicas:** 3 FastAPI containers behind ALB/Nginx share **one** Redis cache (zero sticky sessions, survives container restarts!).
+4. **TTL + fail-open safety:** `SETEX` auto-expires after `300s`; if Redis dies, `cache.py` skips caching and falls back to Postgres + Ollama instead of throwing `500`s.
+
+```text
+  Client (Browser UI / curl)
+          │
+          ▼
+  1. Input Guard (0 ms) ──── blocked? ──► instant safe refusal (skips Redis, DB, LLM)
+          │ (safe)
+          ▼
+  2. Redis 7 Cache-Aside (:6379)
+     key = infra_ai:ask:<sha256(model + top_k + normalized_q)>  |  TTL 300s  |  fail-open
+          ├── HIT (~1-3 ms) ─────────────────────────────────────┐
+          └── MISS (or Redis down)                               │
+                ▼                                                │
+  3. Ollama nomic-embed-text -> query_vector                     │
+  4. Postgres 16 (pgvector + FTS + RRF)                          │
+  5. Doc Sanitizer (<doc> tags)                                  │
+  6. Ollama qwen3:1.7b (SSE stream)                              │
+  7. Citation & Number Checks                                    │
+  8. Redis SETEX (save answer + sources + checks)                │
+                │                                                │
+                └────────────────────────────────────────────────┴──► SSE + /metrics + Audit Log
+```
+
+*(Bonus prod uses for Redis: distributed rate limiting, async indexing queues, and shared conversation history across replicas — Postgres remains the source of truth; Redis is the disposable fast lane.)*
 
 - **Exact / normalized caching (what Step 5 implements):**
   - Lowercases + collapses extra spaces → SHA-256 key (`infra_ai:ask:<hash>`).
@@ -26,6 +56,13 @@ Every AI app eventually turns back into **normal backend engineering**. In Step 
   - **Tradeoff / danger:** subtle numeric differences! `"max_fails=1"` and `"max_fails=3"` look *very* close semantically — serving the cached answer for the wrong number is a silent bug! Always test semantic cache thresholds carefully (or stick to exact/normalized cache for technical config docs).
 - **Fail-open design (`cache.py`):**
   - If Redis is down, `get_json()` returns `None` and `set_json()` quietly skips instead of crashing user requests.
+
+---
+
+## 1.5 SSE vs. WebSockets & Sticky Sessions
+
+- **We use SSE (Server-Sent Events), NOT WebSockets** — LLM streaming is one-way (`HTTP POST` in, tokens out), so plain HTTP works cleanly with `curl -N`, auth headers, and ALBs (just set `X-Accel-Buffering: no` + idle timeout `> max_gen_s`).
+- **No sticky sessions needed!** Every `POST /ask/stream` is one stateless HTTP request streaming over the same open TCP connection and closing on `event: done`. The next question can hit any other FastAPI pod because shared state lives in Postgres and Redis — never in container RAM.
 
 ---
 

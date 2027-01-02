@@ -27,13 +27,29 @@ flowchart LR
     P["Prometheus :9090"] -->|"scrapes /metrics (5s)"| API
 ```
 
-### Exact Unified Request Flow (`POST /ask/stream`)
+### Exact Unified Request Flow (`POST /ask/stream` — Redis Cache-Aside)
 
 ```text
-Client → Input Guard (Step 3, 0 ms) → Redis Cache Check → Postgres Hybrid RAG (Step 2)
-       → Doc Sanitizer + <doc> tags (Step 3) → Ollama SSE Stream (Step 1)
-       → Citation & Number Checks (Step 3) → Redis Cache Save + Prometheus + Audit Log → Client
+Client
+  │
+  ▼
+1. Input Guard (Step 3, 0 ms) ── blocked? ──► instant safe refusal (skips Redis, DB, LLM)
+  │ (safe)
+  ▼
+2. Redis 7 Cache-Aside (:6379) — key = infra_ai:ask:<sha256(model|top_k|normalized_q)>, TTL 300s
+  ├── HIT (~1-3 ms) ──────────────────────────────────────────────┐
+  └── MISS (or Redis down — fail-open!)                           │
+        ▼                                                         │
+3. Postgres Hybrid RAG (Step 2: embed + pgvector + FTS + RRF)     │
+4. Doc Sanitizer + <doc> tags (Step 3)                            │
+5. Ollama SSE Stream (Step 1, X-Accel-Buffering: no)              │
+6. Citation & Number Checks (Step 3)                              │
+7. Redis SETEX (save answer + sources + checks)                   │
+        │                                                         │
+        └─────────────────────────────────────────────────────────┴──► SSE + /metrics + Audit Log
 ```
+
+**Why Redis?** `~1–3 ms` repeat latency (vs. `4–10s`), `$0.00` token burn / rate-limit savings, shared across multiple FastAPI replicas (**zero sticky sessions needed** — SSE is one stateless HTTP request), and fail-open if Redis goes down.
 
 And on **`POST /agent`** (Step 4 wired to Step 2!), `search_docs` calls **live Postgres Hybrid RAG**, and `read_doc_section` reads **indexed rows from Postgres** — **zero laptop folder needed inside Docker/K8s/ECS!**
 

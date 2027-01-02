@@ -35,15 +35,22 @@ Now in **Part 5**, there are zero new ML tricks. We just turn those 4 learning l
        v
   FastAPI Container (non-root appuser, :8080)
        |
-       +---> [1. Input Guard]     (0 ms, blocks attacks before DB/LLM)
-       +---> [2. Redis 7 Cache]   (fail-open, normalized key, TTL 300s)
-       +---> [3. Postgres 16]     (pgvector + FTS + RRF — stateless!)
-       +---> [4. Doc Sanitizer]   (strips hidden prompt injections)
-       +---> [5. Ollama / Cloud]  (SSE stream OR safe tool-calling agent)
-       +---> [6. Output Checks]   (citations + numeric grounding + JSONL log)
+       +---> [1. Input Guard]     (0 ms, skips Redis/DB/LLM if blocked)
+       +---> [2. Redis 7 Cache]   (cache-aside, TTL 300s, fail-open)
+       |          | HIT (~1-3 ms) --> return immediately!
+       |          | MISS (or Redis down)
+       +----------+
+                  v
+             [3. Postgres 16]     (pgvector + FTS + RRF -- stateless!)
+             [4. Doc Sanitizer]   (strips hidden prompt injections)
+             [5. Ollama / Cloud]  (SSE stream OR safe tool-calling agent)
+             [6. Output Checks]   (citations + numeric grounding + JSONL log)
+             [7. Redis SETEX]     (caches answer for future repeats)
        |
   Prometheus (:9090) <--- scrapes /metrics every 5s
 ```
+
+- **Why Redis?** Turns `4–10s` repeats into `~1–3 ms`, saves tokens/rate-limits, shares cache across multiple FastAPI replicas (no sticky sessions — SSE is one stateless HTTP request!), and **fails open** if Redis drops. Postgres stays the source of truth; Redis is the disposable fast lane.
 
 ---
 
