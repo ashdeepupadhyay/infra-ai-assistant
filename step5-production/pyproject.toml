@@ -1,0 +1,18 @@
+[project]
+name = "step5-production"
+version = "0.1.0"
+description = "Step 5: Unified production Infra Docs AI Assistant (FastAPI SSE + pgvector Hybrid RAG + Guardrails + Safe Agent + Redis Cache + Prometheus + UI + CI)."
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]

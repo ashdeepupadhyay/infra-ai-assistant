@@ -12,7 +12,7 @@ The end goal is an AI assistant grounded in real Docker, Nginx, TLS, keep-alive,
 | **Step 2** | Hybrid RAG + Early Retrieval Evals (`pgvector` + Postgres FTS + RRF + Hit@k/Recall@k/MRR) | Completed | [step2-hybrid-rag/README.md](step2-hybrid-rag/README.md) | [step2-hybrid-rag/notes.md](step2-hybrid-rag/notes.md) | [step2-hybrid-rag/ARTICLE.md](step2-hybrid-rag/ARTICLE.md) |
 | **Step 3** | Evals & Guardrails (faithfulness, citations, refusals, prompt-injection tests, local vs cloud) | Completed | [step3-evals-guardrails/README.md](step3-evals-guardrails/README.md) | [step3-evals-guardrails/notes.md](step3-evals-guardrails/notes.md) | [step3-evals-guardrails/ARTICLE.md](step3-evals-guardrails/ARTICLE.md) |
 | **Step 4** | Safe Read-Only Mini-Agent (allowlisted tools, Pydantic validation, path-traversal blocking, `max_steps`, audit log) | Completed | [step4-safe-agent/README.md](step4-safe-agent/README.md) | [step4-safe-agent/notes.md](step4-safe-agent/notes.md) | [step4-safe-agent/ARTICLE.md](step4-safe-agent/ARTICLE.md) |
-| **Step 5** | Productionize (FastAPI SSE, Docker Compose, Redis cache, Prometheus metrics, GitHub Actions CI) | Planned | — | — | — |
+| **Step 5** | Productionize (unified FastAPI SSE + single-file UI, Docker Compose, Redis cache, Prometheus metrics, GitHub Actions CI) | Completed | [step5-production/README.md](step5-production/README.md) | [step5-production/notes.md](step5-production/notes.md) | [step5-production/ARTICLE.md](step5-production/ARTICLE.md) |
 
 ## Quick Start (Step 1)
 

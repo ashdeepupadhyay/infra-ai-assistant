@@ -1,0 +1,56 @@
+name: CI — Tests, Lint & Deterministic Evals
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies (all steps, CPU-only, zero DB required)
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r step5-production/requirements-dev.txt
+
+      - name: Lint & test Step 1 (LLM API basics)
+        working-directory: step1-llm-basics
+        run: |
+          ruff check src tests
+          ruff format --check src tests
+          pytest
+
+      - name: Lint & test Step 2 (Hybrid RAG chunker, RRF, eval metrics)
+        working-directory: step2-hybrid-rag
+        run: |
+          ruff check src tests
+          ruff format --check src tests
+          pytest
+
+      - name: Lint & test Step 3 (Guardrails, citations, faithfulness, logger)
+        working-directory: step3-evals-guardrails
+        run: |
+          ruff check src tests
+          ruff format --check src tests
+          pytest
+
+      - name: Lint & test Step 4 (Safe agent allowlist, traversal, SSRF, timeouts)
+        working-directory: step4-safe-agent
+        run: |
+          ruff check src tests
+          ruff format --check src tests
+          pytest
+
+      - name: Lint & test Step 5 (Unified API, Redis cache, Prometheus metrics, UI)
+        working-directory: step5-production
+        run: |
+          ruff check src tests
+          ruff format --check src tests
+          pytest
